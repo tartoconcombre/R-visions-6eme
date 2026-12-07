@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personality — adjectives</title>
+<meta name="theme-color" content="#2563eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ====== Couleur de la matière : seule ligne à changer (mettre la couleur « Anglais » de MATIERES dans index.html) ====== */
+:root{ --matiere:#2563eb; --matiere-encre:#ffffff; --matiere-fort:#1e40af; }
+
+/* ====== Style commun « Mes révisions » ====== */
+:root{
+  --papier:#fbfcfe; --carte:#fff; --encre:#1f2a44; --encre-douce:#55607a; --trait:#dde3ee;
+  --juste:#15803d; --juste-voile:#dcfce7; --faux:#b42318; --faux-voile:#fee4e2; --orange:#b45309; --orange-voile:#fef3c7;
+  --titre:"Fredoka","Trebuchet MS",sans-serif; --texte:"Atkinson Hyperlegible",Verdana,sans-serif; --rayon:14px;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font:18px/1.5 var(--texte)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid var(--matiere-fort);outline-offset:2px}
+.cache{display:none!important}
+.couverture{background:var(--matiere);color:var(--matiere-encre);padding:12px 16px 26px;border-bottom:4px solid var(--matiere-fort)}
+.barre-haut{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px;font-size:15px}
+.barre-haut a,.barre-haut button{color:inherit;text-decoration:none;background:none;border:0;padding:6px 0;font-weight:700}
+.etiquette{max-width:640px;margin:0 auto;background:#fff;color:var(--encre);border-radius:10px;padding:14px 18px 16px;box-shadow:0 2px 0 rgba(31,42,68,.18);display:flex;align-items:center;gap:12px}
+.etiquette div{flex:1}
+.etiquette p{margin:0 0 2px;font-size:15px;color:var(--encre-douce)}
+.etiquette h1{font:600 26px/1.15 var(--titre);margin:0}
+.illu{width:86px;height:60px;flex:none}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h2{font:600 23px var(--titre);margin:8px 0 12px}
+h3{font:600 20px var(--titre);margin:18px 0 6px}
+p{margin:0 0 10px}
+.doux{color:var(--encre-douce)}
+.btn{display:block;width:100%;text-align:left;background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:14px 16px;margin:0 0 10px;font-weight:700}
+.btn small{display:block;font-weight:400;color:var(--encre-douce);font-size:15px}
+.btn.plein{background:var(--matiere);color:var(--matiere-encre);border-color:var(--matiere-fort)}
+.btn.plein small{color:inherit;opacity:.85}
+.btn.centre{text-align:center}
+.rangee{display:flex;gap:10px}
+.bilan{border:2px solid var(--trait);border-radius:var(--rayon);padding:12px 16px;margin:0 0 16px;background:var(--carte);display:flex;gap:12px;align-items:center}
+.bilan div{flex:1}
+.bilan p{margin:0}
+.bilan .t{font:600 20px var(--titre);margin-bottom:4px}
+.bilan.travail{border-color:var(--orange);background:var(--orange-voile)}
+.bilan.pret{border-color:var(--juste);background:var(--juste-voile)}
+.entete-q{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.jauge{flex:1;height:10px;background:var(--trait);border-radius:5px;overflow:hidden}
+.jauge span{display:block;height:100%;background:var(--matiere-fort);transition:width .3s}
+.compteur{font-size:15px;color:var(--encre-douce)}
+.carte-q{background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:16px;margin-bottom:14px}
+.carte-q .theme{font-size:15px;color:var(--encre-douce);margin:0 0 4px}
+.carte-q .enonce{font-size:21px;font-weight:700;margin:0}
+.carte-q .fr{font-size:15px;color:var(--encre-douce);margin:2px 0 0}
+.grand{display:block;font:600 30px/1.3 var(--titre);margin-top:10px}
+.indice{font-size:19px;margin:10px 0 0;font-style:italic}
+.choix .btn{font-weight:400}
+.choix .btn.juste{border-color:var(--juste);background:var(--juste-voile)}
+.choix .btn.faux{border-color:var(--faux);background:var(--faux-voile)}
+.choix .btn.choisi{border-color:var(--matiere-fort);background:#eff6ff}
+.choix.images{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choix.images .btn{margin:0;text-align:center;padding:10px 6px}
+.saisie{display:flex;gap:8px;margin-bottom:8px}
+.saisie input{flex:1;min-width:0;padding:14px;border:2px solid var(--trait);border-radius:var(--rayon);background:#fff;font-size:20px}
+.saisie input:focus{border-color:var(--matiere-fort);outline:none}
+.saisie .btn{width:auto;margin:0;text-align:center}
+.retour{border-radius:var(--rayon);padding:14px 16px;margin:4px 0 14px;border-left:6px solid;display:flex;gap:12px;align-items:flex-start}
+.retour div.txt{flex:1;min-width:0}
+.retour.juste{background:var(--juste-voile);border-color:var(--juste)}
+.retour.faux{background:var(--faux-voile);border-color:var(--faux)}
+.retour .v{font:600 21px var(--titre);margin:0 0 4px}
+.recopie{margin-top:10px}
+.recopie p{margin:0 0 6px;font-weight:700}
+.score{font:700 44px var(--titre);margin:0;color:var(--matiere-fort)}
+.fin-tete{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.revoir{list-style:none;padding:0}
+.revoir li{padding:10px 0;border-bottom:1px dashed var(--trait)}
+.revoir li span{display:block}
+.revoir .ok{color:var(--juste);font-weight:700}
+.revoir .ko{color:var(--faux);text-decoration:line-through}
+.revoir .ko-doux{color:var(--orange);font-weight:700}
+.revoir .doux{font-size:16px}
+.lecon{background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:4px 16px 12px;margin-bottom:14px}
+.lecon b{color:var(--matiere-fort)}
+.mascotte{width:58px;height:58px;flex:none}
+.retour .mascotte,.fin-tete .mascotte{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ====== Propre à cet exercice : images, accent tonique, écoute, micro ====== */
+.picto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:12px auto 0;padding:10px;border:2px dashed var(--trait);border-radius:12px;max-width:260px;background:#fff}
+.picto .emo{font:52px/1.15 var(--emoji);letter-spacing:4px}
+.picto .bulle{font:600 17px var(--titre);background:#eff6ff;border:2px solid var(--matiere);border-radius:14px;padding:2px 12px;position:relative}
+.choix.images .picto{margin:0 auto;border:0;padding:4px;max-width:none;background:none}
+.choix.images .picto .emo{font-size:40px}
+.choix.images .picto .bulle{font-size:14px}
+.mot{font-weight:700}
+.mot .acc{color:var(--faux);text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+.mot .pt{color:var(--encre-douce);font-weight:400}
+.btn-son{border:2px solid var(--matiere-fort);background:#fff;color:var(--matiere-fort);border-radius:999px;padding:8px 16px;font-weight:700;margin:10px 6px 0 0}
+.btn-son.petit{padding:2px 10px;margin:0 0 0 4px;font-size:14px;border-width:1.5px}
+.btn-son.joue{background:var(--matiere-fort);color:#fff}
+.modele-pron{background:#fff;border:2px solid var(--trait);border-radius:12px;padding:8px 12px;margin-top:10px}
+.modele-pron p{margin:0 0 4px}
+.modele-pron .btn-son{margin-top:4px}
+.zone-micro{text-align:center;margin:0 0 12px}
+.micro{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;background:var(--matiere);color:var(--matiere-encre);font:600 22px var(--titre);box-shadow:0 3px 0 var(--matiere-fort)}
+.micro.ecoute{background:#fff;color:var(--matiere-fort);outline:3px solid var(--matiere);animation:pulse 1s infinite}
+@keyframes pulse{50%{outline-color:transparent}}
+.entendu{font-size:18px;margin:10px 0}
+.info{font-size:15px;color:var(--orange);margin:8px 0 0}
+.auto p{margin:6px 0}
+.grille{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0 12px}
+.ligne-mot{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--trait);padding:6px 0}
+.ligne-mot .emo{font:30px/1 var(--emoji);min-width:86px;text-align:center}
+.ligne-mot .txt{flex:1;min-width:0}
+.ligne-mot .txt small{display:block;color:var(--encre-douce);font-size:15px}
+.piege{background:var(--orange-voile);border-left:5px solid var(--orange);border-radius:8px;padding:8px 12px;margin:8px 0}
+</style>
+</head>
+<body>
+<header class="couverture">
+  <div class="barre-haut"><a href="index.html">‹ Mes révisions</a><button id="sommaire" class="cache">Contents</button></div>
+  <div class="etiquette">
+    <div><p>Anglais</p><h1>Personality — adjectives</h1></div>
+    <!-- Illustration liée à la leçon : trois personnalités (bavard, sûr de lui, timide) -->
+    <svg class="illu" viewBox="0 0 86 60" aria-hidden="true">
+      <rect x="2" y="2" width="30" height="15" rx="6" fill="#eff6ff" stroke="#1f2a44" stroke-width="1.8"/>
+      <path d="M12 17 L10 23 L18 17" fill="#eff6ff" stroke="#1f2a44" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="17" y="13.5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="10" fill="#1f2a44">BLA</text>
+      <circle cx="14" cy="40" r="12" fill="#fde68a" stroke="#1f2a44" stroke-width="2"/>
+      <circle cx="10" cy="37" r="1.6" fill="#1f2a44"/><circle cx="18" cy="37" r="1.6" fill="#1f2a44"/>
+      <ellipse cx="14" cy="45" rx="4" ry="3.2" fill="#1f2a44"/>
+      <circle cx="43" cy="36" r="13" fill="#fde68a" stroke="#1f2a44" stroke-width="2"/>
+      <path d="M32 32 H54 M33 32 q0 6 5 6 q5 0 5 -6 M43 32 q0 6 5 6 q5 0 5 -6" fill="#1f2a44" stroke="#1f2a44" stroke-width="1.6"/>
+      <path d="M37 42 Q43 47 49 42" fill="none" stroke="#1f2a44" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="72" cy="40" r="12" fill="#fde68a" stroke="#1f2a44" stroke-width="2"/>
+      <path d="M66 39 q2 -2 4 0 M74 39 q2 -2 4 0" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="65.5" cy="44" rx="3" ry="1.8" fill="#f87171"/><ellipse cx="78.5" cy="44" rx="3" ry="1.8" fill="#f87171"/>
+      <path d="M70 47 h4" stroke="#1f2a44" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+<main id="page"></main>
+
+<script>
+/* ======================= CONTENU DE L'EXERCICE ======================= */
+var Q_PAR_ENTRAINEMENT = 6;
+var Q_PAR_NOTION_CONTROLE = 4;   /* 3 parties x 4 = 12 questions (28 adjectifs dans la leçon) */
+var SEUIL_PRET = 0.8;
+
+/* Les adjectifs des deux fiches.
+   mots : réponses acceptées (la 1re est le modèle) ; pic : l'image (émojis) ; bulle : texte dans une bulle (jamais le mot à trouver) ;
+   clue : petite phrase-indice en anglais ; fam : famille de sens (sert à choisir des leurres proches dans les questions à indice). */
+var MOTS = [
+  /* ---- Fiche 1 : PERSONALITY ---- */
+  {id:"sporty",       f:1, mots:["sporty"], fr:"sportif, sportive", pic:"🏋️⚽🚴", clue:"She plays football, she goes cycling and she goes to the gym.", fam:"D"},
+  {id:"hard-working", f:1, mots:["hard-working"], fr:"travailleur, travailleuse", pic:"📚✍️⏰", clue:"He does his homework every evening. He works a lot.", fam:"E"},
+  {id:"shy",          f:1, mots:["shy","reserved"], fr:"timide (reserved : réservé)", pic:"😳🙈", clue:"She doesn't like to speak in front of the class.", fam:"A"},
+  {id:"loving",       f:1, mots:["loving"], fr:"affectueux, affectueuse", pic:"👪💞", clue:"She gives lots of hugs and kisses to her family.", fam:"C"},
+  {id:"intelligent",  f:1, mots:["intelligent","smart","clever"], fr:"intelligent", pic:"🧠💡🎓", clue:"He understands everything very quickly.", fam:"E"},
+  {id:"quiet",        f:1, mots:["quiet","calm"], fr:"calme, tranquille", pic:"🧘🤫", clue:"She never shouts. She is relaxed.", fam:"A"},
+  {id:"curious",      f:1, mots:["curious"], fr:"curieux, curieuse", pic:"🧐🔍❓", clue:"He asks lots of questions. He wants to know everything.", fam:"E"},
+  {id:"energetic",    f:1, mots:["energetic"], fr:"énergique, dynamique", pic:"⚡🤸⚡", clue:"She never gets tired. She runs and jumps all day.", fam:"D"},
+  {id:"funny",        f:1, mots:["funny"], fr:"drôle", pic:"🤪😂", bulle:"Ha ha ha!", clue:"He tells jokes and everybody laughs.", fam:"B"},
+  {id:"talkative",    f:1, mots:["talkative"], fr:"bavard, bavarde", pic:"🗣️💬", bulle:"Bla bla bla…", clue:"Bla bla bla… She speaks all the time!", fam:"B"},
+  {id:"mysterious",   f:1, mots:["mysterious"], fr:"mystérieux, mystérieuse", pic:"🕵️🎭", clue:"Nobody knows his name or where he lives.", fam:"A"},
+  {id:"generous",     f:1, mots:["generous"], fr:"généreux, généreuse", pic:"🎁🤲", clue:"She gives her things and her money to other people.", fam:"C"},
+  {id:"selfish",      f:1, mots:["selfish"], fr:"égoïste", pic:"🍫✋", bulle:"Mine!", clue:"He never shares. He only thinks about himself.", fam:"F"},
+  {id:"kind",         f:1, mots:["kind"], fr:"gentil, gentille", pic:"🤕🩹🤗", clue:"She helps people when they are hurt or sad.", fam:"C"},
+  {id:"friendly",     f:1, mots:["friendly"], fr:"amical, sympa", pic:"👋😊👋", clue:"He smiles and says hello to everybody.", fam:"C"},
+  {id:"lazy",         f:1, mots:["lazy"], fr:"paresseux, paresseuse", pic:"🦥🛋️💤", clue:"He stays on the sofa all day. He doesn't want to work.", fam:"A"},
+  {id:"polite",       f:1, mots:["polite"], fr:"poli, polie", pic:"🙇", bulle:"Please! Thank you!", clue:"She always says « please » and « thank you ».", fam:"C"},
+  {id:"patient",      f:1, mots:["patient"], fr:"patient, patiente", pic:"🚏⏳🙂", clue:"He can wait for a long time and he doesn't get angry.", fam:"A"},
+  {id:"rude",         f:1, mots:["rude"], fr:"impoli, malpoli", pic:"😛💢", clue:"He sticks his tongue out and says bad words to the teacher.", fam:"F"},
+  {id:"playful",      f:1, mots:["playful"], fr:"joueur, joueuse", pic:"🤹🎈🪁", clue:"She loves games and having fun.", fam:"D"},
+  /* ---- Fiche 2 ---- */
+  {id:"peaceful",     f:2, mots:["peaceful"], fr:"paisible, pacifique", pic:"🕊️☮️", clue:"He hates fights and wars.", fam:"A"},
+  {id:"proud",        f:2, mots:["proud"], fr:"fier, fière", pic:"🏆😁", clue:"She won the cup and she shows it to everybody.", fam:"F"},
+  {id:"confident",    f:2, mots:["confident"], fr:"sûr de soi", pic:"😎💪", clue:"He is not afraid to try. He believes in himself.", fam:"F"},
+  {id:"adventurous",  f:2, mots:["adventurous"], fr:"aventureux, aventureuse", pic:"🎒🏔️🧭", clue:"She loves travelling to new places and discovering the world.", fam:"D"},
+  {id:"extravagant",  f:2, mots:["extravagant"], fr:"extravagant, excentrique", pic:"👑🦚💎", clue:"He wears crazy clothes and a big hat. Everybody looks at him.", fam:"F"},
+  {id:"eloquent",     f:2, mots:["eloquent","charismatic"], fr:"éloquent, charismatique", pic:"🎤👏👏", clue:"He speaks very well in front of a big crowd. People love listening to him.", fam:"B"},
+  {id:"enthusiastic", f:2, mots:["enthusiastic"], fr:"enthousiaste", pic:"🤩🙌", bulle:"Wow! Yes! Great!", clue:"She loves every new idea. She always says « Yes! Great! ».", fam:"D"},
+  {id:"romantic",     f:2, mots:["romantic"], fr:"romantique", pic:"🌹💌", clue:"He gives red roses and love letters.", fam:"C"}
+];
+
+/* Syllabes et syllabe accentuée (index), pour chaque mot prononcé */
+var SYL = {
+  "sporty":[["spor","ty"],0], "hard-working":[["hard","work","ing"],1], "shy":[["shy"],0], "reserved":[["re","served"],1],
+  "loving":[["lov","ing"],0], "intelligent":[["in","tel","li","gent"],1], "smart":[["smart"],0], "clever":[["clev","er"],0],
+  "quiet":[["qui","et"],0], "calm":[["calm"],0], "curious":[["cu","ri","ous"],0], "energetic":[["en","er","get","ic"],2],
+  "funny":[["fun","ny"],0], "talkative":[["talk","a","tive"],0], "mysterious":[["mys","te","ri","ous"],1],
+  "generous":[["gen","er","ous"],0], "selfish":[["sel","fish"],0], "kind":[["kind"],0], "friendly":[["friend","ly"],0],
+  "lazy":[["la","zy"],0], "polite":[["po","lite"],1], "patient":[["pa","tient"],0], "rude":[["rude"],0],
+  "playful":[["play","ful"],0], "peaceful":[["peace","ful"],0], "proud":[["proud"],0], "confident":[["con","fi","dent"],0],
+  "adventurous":[["ad","ven","tur","ous"],1], "extravagant":[["ex","trav","a","gant"],1], "eloquent":[["el","o","quent"],0],
+  "charismatic":[["cha","ris","mat","ic"],2], "enthusiastic":[["en","thu","si","as","tic"],3], "romantic":[["ro","man","tic"],1]
+};
+
+/* Pièges de prononciation pour un francophone (approximations « à la française ») */
+var PRON = {
+  "sporty":"« SPOO-ti » : le r ne s'entend presque pas.",
+  "hard-working":"Souffle le h : « HHAAD-weu-king ». En anglais, le h se prononce.",
+  "shy":"Une seule syllabe : « CHAÏ ».",
+  "reserved":"« ri-ZEUVD », accent sur la 2e syllabe.",
+  "loving":"Le o se dit « eu » court : « LEU-vinng ».",
+  "intelligent":"Accent sur TEL, et g = « dj » : « inn-TÈ-li-djeunt » (pas à la française).",
+  "smart":"« SMAAT » : a long, r presque muet.",
+  "clever":"« KLÈ-veu ».",
+  "quiet":"Deux syllabes : « KWAÏ-eut ». Ne pas confondre avec quite.",
+  "calm":"Le l ne se prononce pas : « KAAM ».",
+  "curious":"« KIOU-ri-eus », accent au début.",
+  "energetic":"Accent sur GE, g = « dj » : « è-neu-DJÈ-tik ».",
+  "funny":"Le u se dit « eu » : « FEU-ni ».",
+  "talkative":"Le l ne se prononce pas : « TOO-keu-tiv », accent au début.",
+  "mysterious":"« mi-STI-ri-eus », accent sur la 2e syllabe.",
+  "generous":"g = « dj » : « DJÈ-neu-reus », accent au début.",
+  "selfish":"« SÈL-fich ».",
+  "kind":"Le i se dit « aï » : « KAÏND ».",
+  "friendly":"ie se dit « è » : « FRÈND-li ».",
+  "lazy":"« LÉÏ-zi ».",
+  "polite":"« peu-LAÏT », accent sur la fin.",
+  "patient":"« PÉÏ-cheunt » : rien à voir avec le français !",
+  "rude":"« ROUD ».",
+  "playful":"« PLÉÏ-feul ».",
+  "peaceful":"« PIIS-feul ».",
+  "proud":"« PRAOUD ».",
+  "confident":"Accent au début : « KONN-fi-deunt ».",
+  "adventurous":"Accent sur VEN : « eud-VÈN-tcheu-reus ».",
+  "extravagant":"Accent sur TRA : « ik-STRA-veu-geunt ».",
+  "eloquent":"Accent au début : « È-leu-kweunt ».",
+  "charismatic":"ch = « k » : « ka-riz-MA-tik ».",
+  "enthusiastic":"th = langue entre les dents ; accent sur AS : « inn-THiou-zi-AS-tik ».",
+  "romantic":"Accent sur MAN : « reu-MANN-tik »."
+};
+
+/* Faux amis signalés dans la leçon et les corrections */
+var FAUX_AMIS = {
+  "rude":"Attention, faux ami : rude = impoli, malpoli (pas « rude » en français).",
+  "confident":"Attention, faux ami : confident = sûr de soi (pas « un confident »).",
+  "extravagant":"Extravagant = qui se fait remarquer, excentrique (tenues, style)."
+};
+
+function sens(m){ return m.mots[0]+" = "+m.fr+(m.mots.length>1?" (on accepte aussi "+m.mots.slice(1).join(", ")+")":""); }
+function explMot(m, w){
+  w=w||m.mots[0];
+  return sens(m)+". Indice : « "+m.clue+" »"+(FAUX_AMIS[m.id]?" "+FAUX_AMIS[m.id]:"");
+}
+
+/* Types de questions par sous-notion */
+var POOL_ACCENT = ["intelligent","curious","energetic","talkative","mysterious","generous","confident","adventurous","extravagant","eloquent","charismatic","enthusiastic","romantic"];
+function motDe(w){ return MOTS.filter(function(m){ return m.mots.indexOf(w)>=0; })[0]; }
+
+var NOTIONS = [
+  { nom:"Je reconnais (I recognise)", types:[
+    function(){ /* image → mot, leurres d'autres familles pour éviter toute ambiguïté de l'image */
+      var m=unDe(MOTS), autres=melange(MOTS.filter(function(x){ return x.fam!==m.fam; })).slice(0,3);
+      return {type:"qcm", q:"Look at the picture. Choose the adjective.", fr:"Regarde l'image et choisis l'adjectif.", image:m,
+        options:[m.mots[0]].concat(autres.map(function(x){ return x.mots[0]; })), r:m.mots, cle:"ri"+m.id, m:m, dire:m.mots[0],
+        expl:explMot(m), bravo:sens(m)+"."};
+    },
+    function(){ /* j'entends → je clique sur la bonne image */
+      var m=unDe(MOTS), w=unDe(m.mots), autres=melange(MOTS.filter(function(x){ return x.fam!==m.fam; })).slice(0,3);
+      return {type:"images", q:"Listen and click on the right picture.", fr:"Écoute le mot et clique sur la bonne image.", audio:w,
+        options:[m].concat(autres), r:m, cle:"re"+m.id+w, m:m, dire:w,
+        expl:"Tu as entendu « "+w+" ». "+explMot(m,w), bravo:w+" = "+m.fr+"."};
+    },
+    function(){ /* phrase-indice → mot, leurres de la même famille (plus fin) */
+      var m=unDe(MOTS), proches=melange(MOTS.filter(function(x){ return x.fam===m.fam && x!==m; }));
+      if(proches.length<3) proches=proches.concat(melange(MOTS.filter(function(x){ return x.fam!==m.fam; })));
+      return {type:"qcm", q:"Read. What is he or she like?", fr:"Lis la phrase. Quel adjectif lui correspond ?", indice:m.clue,
+        options:[m.mots[0]].concat(proches.slice(0,3).map(function(x){ return x.mots[0]; })), r:m.mots, cle:"rc"+m.id, m:m, dire:m.mots[0],
+        expl:explMot(m), bravo:sens(m)+"."};
+    }
+  ]},
+  { nom:"Je dis (I say)", types:[
+    function(){ /* image → je dis le mot */
+      var m=unDe(MOTS);
+      return {type:"oral", q:"Look at the picture. Say the adjective!", fr:"Regarde l'image (et lis l'indice), puis dis l'adjectif à voix haute.", image:m, indice:m.clue,
+        modeles:m.mots, cle:"di"+m.id, m:m, dire:m.mots[0], expl:explMot(m), bravo:"Bien dit : "+sens(m)+"."};
+    },
+    function(){ /* écoute le modèle et répète */
+      var m=unDe(MOTS), w=unDe(m.mots);
+      return {type:"oral", q:"Listen and repeat.", fr:"Écoute bien le modèle (tu peux le réécouter lentement 🐢), puis répète.", grand:w, motAccent:w, audio:w, lent:true,
+        modeles:[w], cle:"dr"+w, m:m, dire:w, expl:w+" = "+m.fr+".", bravo:"Bien répété : "+w+" = "+m.fr+"."};
+    },
+    function(){ /* où est l'accent ? */
+      var w=unDe(POOL_ACCENT), s=SYL[w], m=motDe(w), pos=[];
+      for(var i=0;i<s[0].length;i++) if(i!==s[1]) pos.push(i);
+      pos=[s[1]].concat(melange(pos).slice(0,3));
+      return {type:"qcm", q:"Where is the stress? Listen and choose.", fr:"Écoute : sur quelle syllabe la voix appuie-t-elle ?", audio:w, grand:w,
+        options:pos.map(function(p){ return syllabesTexte(w,p); }), r:[syllabesTexte(w,s[1])], cle:"da"+w, m:m, dire:w,
+        expl:"On appuie sur « "+s[0][s[1]].toUpperCase()+" » : "+syllabesTexte(w,s[1])+". En français on appuie sur la fin du mot, en anglais souvent pas.",
+        bravo:"Oui : "+syllabesTexte(w,s[1])+"."};
+    }
+  ]},
+  { nom:"J'écris (I write)", types:[
+    function(){ /* image + indice → j'écris */
+      var m=unDe(MOTS);
+      return {type:"ecrit", q:"Look at the picture. Write the adjective.", fr:"Regarde l'image et l'indice, écris l'adjectif en anglais.", image:m, indice:m.clue,
+        modeles:m.mots, cle:"ei"+m.id, m:m, dire:m.mots[0], expl:explMot(m), bravo:"Bien écrit : "+sens(m)+"."};
+    },
+    function(){ /* dictée */
+      var m=unDe(MOTS), w=unDe(m.mots);
+      return {type:"ecrit", q:"Listen and write the word.", fr:"Écoute et écris le mot que tu entends.", audio:w, lent:true, cacheTexte:true,
+        modeles:[w], cle:"ed"+w, m:m, dire:w, expl:"Le mot était « "+w+" » ("+m.fr+").", bravo:w+" = "+m.fr+"."};
+    }
+  ]}
+];
+/* ===================== FIN DU CONTENU ===================== */
+
+/* ---------------- Affichage d'un mot avec l'accent tonique ---------------- */
+function syllabesTexte(w,p){ var s=SYL[w][0]; return s.map(function(x,i){ return i===p?x.toUpperCase():x; }).join("·"); }
+function motAccent(w){
+  var s=SYL[w]; if(!s) return '<span class="mot">'+echappe(w)+'</span>';
+  if(s[0].length===1) return '<span class="mot"><span class="acc">'+echappe(w)+'</span></span>';
+  return '<span class="mot">'+s[0].map(function(x,i){ return i===s[1]?'<span class="acc">'+echappe(x)+'</span>':echappe(x); }).join('<span class="pt">·</span>')+'</span>';
+}
+function image(m){
+  return '<div class="picto" role="img" aria-label="image">'+(m.bulle?'<span class="bulle">'+echappe(m.bulle)+'</span>':'')+'<span class="emo">'+m.pic+'</span></div>';
+}
+/* Bloc « modèle de prononciation » : mot découpé, accent, astuce, écoute normale et lente */
+function blocPron(w){
+  return '<div class="modele-pron"><p>'+motAccent(w)+'</p>'+(PRON[w]?'<p class="doux" style="font-size:16px">'+echappe(PRON[w])+'</p>':'')+
+    '<button class="btn-son" type="button" data-dire="'+echappe(w)+'">🔊 Listen</button><button class="btn-son" type="button" data-dire="'+echappe(w)+'" data-lent="1">🐢 Slowly</button></div>';
+}
+
+/* ---------------- Leçon ---------------- */
+function ligneLecon(m){
+  return '<div class="ligne-mot"><span class="emo">'+m.pic+'</span><div class="txt">'+
+    m.mots.map(function(w){ return motAccent(w)+son(w)+son(w,true); }).join(' <span class="doux">/</span> ')+
+    '<small>'+echappe(m.fr)+'</small></div></div>';
+}
+var LECON =
+  '<p class="doux" style="margin-top:12px">Les syllabes <b style="color:var(--faux)">EN ROUGE</b> sont celles sur lesquelles la voix appuie (l\'accent). 🔊 = écouter, 🐢 = écouter lentement. Écoute, puis répète à voix haute.</p>'+
+  '<h3>Fiche 1 — Personality</h3><div class="grille">'+MOTS.filter(function(m){ return m.f===1; }).map(ligneLecon).join("")+'</div>'+
+  '<h3>Fiche 2</h3><div class="grille">'+MOTS.filter(function(m){ return m.f===2; }).map(ligneLecon).join("")+'</div>'+
+  '<h3>⚠ Les pièges</h3>'+
+  '<div class="piege"><b>Faux amis</b><br>rude = impoli · confident = sûr de soi · extravagant = excentrique</div>'+
+  '<div class="piege"><b>Lettres muettes</b><br>calm, talkative : le l ne se prononce pas.</div>'+
+  '<div class="piege"><b>Le h se souffle</b><br>hard-working : « HHAAD ».</div>'+
+  '<div class="piege"><b>Ça ne se lit pas comme en français</b><br>'+[["shy","CHAÏ"],["kind","KAÏND"],["lazy","LÉÏ-zi"],["patient","PÉÏ-cheunt"],["polite","peu-LAÏT"],["quiet","KWAÏ-eut"],["proud","PRAOUD"],["rude","ROUD"],["funny","FEU-ni"],["generous","DJÈ-neu-reus"]].map(function(p){ return '<b>'+p[0]+'</b> '+son(p[0])+' ≈ « '+p[1]+' »'; }).join("<br>")+'</div>'+
+  '<div class="piege"><b>L\'accent n\'est pas à la fin</b><br>En français on appuie sur la fin du mot ; en anglais, souvent au début ou au milieu : '+
+    ["intelligent","energetic","curious","adventurous","romantic","enthusiastic"].map(motAccent).join(", ")+'.</div>';
+
+/* ---------------- Voix de synthèse anglaise ---------------- */
+var VOIX=null;
+function chercherVoix(){
+  if(!window.speechSynthesis) return;
+  var v=speechSynthesis.getVoices().filter(function(x){ return /^en/i.test(x.lang); });
+  VOIX=v.filter(function(x){ return /en[-_]GB/i.test(x.lang); })[0]||v.filter(function(x){ return /en[-_]US/i.test(x.lang); })[0]||v[0]||null;
+}
+if(window.speechSynthesis){ chercherVoix(); speechSynthesis.onvoiceschanged=chercherVoix; }
+function parler(txt, bouton, lent){
+  if(!window.speechSynthesis){ var i=$("info"); if(i) i.textContent="Ce navigateur ne peut pas lire le texte à voix haute."; return; }
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(txt); u.lang="en-GB"; if(VOIX) u.voice=VOIX; u.rate=lent?0.5:0.85;
+  if(bouton){ bouton.classList.add("joue"); u.onend=u.onerror=function(){ bouton.classList.remove("joue"); }; }
+  speechSynthesis.speak(u);
+  if(!VOIX){ var i2=$("info"); if(i2) i2.textContent="Pas de voix anglaise sur cet appareil : la prononciation risque d'être française."; }
+}
+function son(txt,lent){ return '<button class="btn-son petit" type="button" data-dire="'+echappe(txt)+'"'+(lent?' data-lent="1" aria-label="Écouter lentement">🐢':' aria-label="Écouter">🔊')+'</button>'; }
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-dire]"); if(b) parler(b.getAttribute("data-dire"),b,b.hasAttribute("data-lent")); });
+
+/* ---------------- Reconnaissance vocale (micro) ---------------- */
+var SR = window.SpeechRecognition||window.webkitSpeechRecognition, MICRO_KO = !SR, ECOUTE=null;
+function ecouterMicro(ok, ko){
+  var r; try{ r=new SR(); }catch(e){ MICRO_KO=true; ko("not-allowed"); return null; }
+  r.lang="en-GB"; r.interimResults=false; r.maxAlternatives=5; r.continuous=false;
+  var fini=false;
+  r.onresult=function(e){ fini=true; var a=[]; for(var i=0;i<e.results[0].length;i++) a.push(e.results[0][i].transcript); ok(a); };
+  r.onerror=function(e){ if(fini) return; fini=true; ko(e.error); };
+  r.onend=function(){ ECOUTE=null; if(!fini){ fini=true; ko("no-speech"); } };
+  try{ r.start(); }catch(e){ fini=true; ko("not-allowed"); return null; }
+  return r;
+}
+function plat(s){ return String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z]+/g," ").trim(); }
+function lev(a,b){
+  var d=[],i,j; for(i=0;i<=a.length;i++){ d[i]=[i]; } for(j=0;j<=b.length;j++) d[0][j]=j;
+  for(i=1;i<=a.length;i++) for(j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length];
+}
+/* Le mot attendu doit être reconnu (seul ou dans une petite phrase) ; « hard working » = « hardworking ». */
+function oralOk(alts, modeles){
+  return alts.some(function(alt){
+    var t=plat(alt).split(" "), cand=t.slice();
+    for(var i=0;i<t.length-1;i++) cand.push(t[i]+t[i+1]);
+    return modeles.some(function(m){
+      var w=plat(m).replace(/ /g,""), tol=w.length>=8?1:0;
+      if(w==="rude" && (cand.indexOf("rood")>=0||cand.indexOf("rued")>=0)) return true;
+      return cand.some(function(c){ return c===w || (tol && lev(c,w)<=tol); });
+    });
+  });
+}
+/* Écrit : strict sur l'orthographe, tolérant sur majuscules, espaces et trait d'union de hard-working */
+function normEcrit(s){ return String(s).toLowerCase().replace(/[.!?,;:"«»]/g,"").replace(/[\s-]+/g,"").trim(); }
+function ecritOk(saisie, modeles){ var a=normEcrit(saisie); return modeles.some(function(m){ return normEcrit(m)===a; }); }
+
+/* ---------------- Pictogramme : un visage (thème « personnalité ») — bilan, retours, écran de fin ---------------- */
+function mascotte(h){
+  var c=h==="joie"?"var(--juste)":h==="encourage"?"var(--orange)":"var(--matiere-fort)";
+  var fond='<circle cx="32" cy="32" r="29" fill="'+(h==="joie"?"var(--juste-voile)":h==="encourage"?"var(--orange-voile)":"#eff6ff")+'" stroke="'+c+'" stroke-width="2.5"/>'+
+    '<circle cx="32" cy="32" r="18" fill="#fde68a" stroke="#1f2a44" stroke-width="2"/>';
+  if(h==="joie") return svgM(fond+'<path d="M24 29 q3 -4 6 0 M34 29 q3 -4 6 0" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round"/><path d="M23 35 Q32 46 41 35 Z" fill="#1f2a44"/>'+
+    '<circle cx="49" cy="49" r="8" fill="'+c+'"/><path d="M45 49 l3 3 l5 -6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  if(h==="encourage") return svgM(fond+'<path d="M23 25 l6 2 M41 25 l-6 2" stroke="#1f2a44" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="30" r="2" fill="#1f2a44"/><circle cx="37" cy="30" r="2" fill="#1f2a44"/>'+
+    '<path d="M26 39 Q32 42 38 38" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round"/>'+
+    '<circle cx="49" cy="49" r="9" fill="'+c+'"/><path d="M52.8 46.6 A5 5 0 1 0 54 50.5" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M50.2 45.6 L53.2 46.8 L53.6 43.6" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  return svgM(fond+'<circle cx="27" cy="30" r="2" fill="#1f2a44"/><circle cx="37" cy="30" r="2" fill="#1f2a44"/><path d="M26 37 Q32 42 38 37" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round"/>');
+}
+function svgM(x){ return '<svg class="mascotte" viewBox="0 0 64 64" aria-hidden="true">'+x+'</svg>'; }
+
+/* ---------------- Outils ---------------- */
+function $(id){ return document.getElementById(id); }
+function H(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function unDe(a){ return a[Math.floor(Math.random()*a.length)]; }
+function melange(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function echappe(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function lire(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function ecrire(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+var FICHIER = location.pathname.split("/").pop() || "exercices-anglais-personality.html";
+if(!/\.html$/.test(FICHIER)) FICHIER="exercices-anglais-personality.html";
+
+/* ---------- Fabrication d'une série sans répétition ---------- */
+function vues(){ return lire("vues:"+FICHIER) || []; }
+function fabriquer(notion, deja, premier){
+  var hist=vues(), q, essais=0, types=notion.types, d=premier===undefined?H(0,types.length-1):premier;
+  do{ q=types[(d+essais)%types.length](); essais++; }
+  while(essais<80 && (deja[q.cle] || deja["m:"+q.m.id] && essais<50 || (essais<40 && hist.indexOf(q.cle)>=0)));
+  deja[q.cle]=1; deja["m:"+q.m.id]=1; q.notion=notion.nom; return q;
+}
+function memoriser(qs){ ecrire("vues:"+FICHIER, vues().concat(qs.map(function(q){ return q.cle; })).slice(-90)); }
+function serieEntrainement(notion){
+  var deja={}, qs=[], d=H(0,notion.types.length-1);
+  for(var i=0;i<Q_PAR_ENTRAINEMENT;i++) qs.push(fabriquer(notion,deja,d+i));
+  return melange(qs);
+}
+function serieControle(){
+  var deja={}, qs=[];
+  NOTIONS.forEach(function(n){ var d=H(0,n.types.length-1); for(var i=0;i<Q_PAR_NOTION_CONTROLE;i++) qs.push(fabriquer(n,deja,d+i)); });
+  return melange(qs);
+}
+
+/* ---------------- Écrans ---------------- */
+var serie=null;
+function stopTout(){ if(window.speechSynthesis) speechSynthesis.cancel(); if(ECOUTE){ try{ ECOUTE.abort(); }catch(e){} ECOUTE=null; } }
+function page(h,retour){ stopTout(); $("page").innerHTML=h; $("sommaire").classList.toggle("cache",!retour); window.scrollTo(0,0); }
+$("sommaire").onclick=accueil;
+
+function listeNoms(l){ return "<b>"+l.map(echappe).join("</b>, <b>")+"</b>"; }
+function bilan(){
+  var dc=lire("dernier-controle:"+FICHIER);
+  if(!dc) return '<div class="bilan">'+mascotte("calme")+'<div><p class="t">Prêt à commencer</p><p>Relis la leçon en écoutant et en répétant les mots, entraîne-toi sur chaque partie, puis fais le contrôle quand tu te sens prêt.</p></div></div>';
+  if(dc.bon/dc.total>=SEUIL_PRET)
+    return '<div class="bilan pret">'+mascotte("joie")+'<div><p class="t">✓ You\'re ready for the test!</p><p>Tu es prêt pour l\'évaluation : '+dc.bon+' / '+dc.total+' au dernier contrôle.'+
+      (dc.aRevoir&&dc.aRevoir.length ? ' Petit point à relire avant : '+listeNoms(dc.aRevoir)+'.' : '')+'</p></div></div>';
+  return '<div class="bilan travail">'+mascotte("encourage")+'<div><p class="t">Pas encore tout à fait prêt</p><p>Dernier contrôle : '+dc.bon+' / '+dc.total+'. '+
+    (dc.aRevoir&&dc.aRevoir.length ? 'Encore à réviser : '+listeNoms(dc.aRevoir)+'. ' : '')+
+    'Entraîne-toi sur ces parties, puis reviens te tester quand tu te sens prêt.</p></div></div>';
+}
+
+function accueil(){
+  serie=null;
+  var rec=lire("meilleur:"+FICHIER), dc=lire("dernier-controle:"+FICHIER)||{};
+  var h=bilan()+'<p class="doux">🔊 Mets le son (sur iPhone, enlève le mode silencieux). 🎤 Pour « Je dis », autorise le micro quand on te le demande. '+
+    (MICRO_KO?'<b>Ce navigateur n\'a pas de micro utilisable</b> : tu diras les mots à voix haute puis tu compareras avec le modèle. ':'')+'</p>'+
+    '<button class="btn" id="b-lecon">Relire la leçon<small>Les 28 adjectifs en images, à écouter et répéter, et les pièges</small></button>';
+  h+='<h2>Practice</h2>';
+  NOTIONS.forEach(function(n,i){
+    var e=lire("entr:"+FICHIER+":"+n.nom), arev=dc.aRevoir&&dc.aRevoir.indexOf(n.nom)>=0;
+    h+='<button class="btn'+(arev?' plein':'')+'" data-n="'+i+'">'+echappe(n.nom)+'<small>'+Q_PAR_ENTRAINEMENT+' questions'+
+       (e?' · dernier essai : '+e.bon+' / '+e.total:'')+(arev?' · à revoir':'')+'</small></button>';
+  });
+  var nbC=NOTIONS.length*Q_PAR_NOTION_CONTROLE;
+  h+='<h2>Test</h2><button class="btn" id="b-ctrl">Faire le contrôle<small>'+nbC+' questions sur toute la leçon, correction à la fin'+(rec?' · meilleur score : '+rec.bon+' / '+rec.total:'')+'</small></button>';
+  page(h,false);
+  $("b-lecon").onclick=lecon;
+  [].forEach.call(document.querySelectorAll("[data-n]"),function(b){ b.onclick=function(){ demarrer("entrainement", NOTIONS[+b.dataset.n]); }; });
+  $("b-ctrl").onclick=function(){ demarrer("controle"); };
+}
+
+function lecon(){
+  page('<div class="lecon">'+LECON+'</div><p class="info" id="info"></p><button class="btn plein centre" id="b-go">Back to contents</button>', true);
+  $("b-go").onclick=accueil;
+}
+
+function demarrer(mode, notion){
+  var qs = mode==="controle" ? serieControle() : serieEntrainement(notion);
+  memoriser(qs);
+  serie={mode:mode, notion:notion, qs:qs, nb:qs.length, i:0, bon:0, erreurs:[], rattrapage:[], enRattrapage:false};
+  question();
+}
+
+function champSaisie(id,label){
+  return '<input id="'+id+'" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" lang="en" aria-label="'+label+'">';
+}
+
+function question(){
+  if(serie.i>=serie.qs.length){
+    if(serie.mode==="entrainement" && !serie.enRattrapage && serie.rattrapage.length){
+      serie.enRattrapage=true;
+      var deja={}; serie.qs.forEach(function(q){ deja[q.cle]=1; });
+      serie.qs=serie.qs.concat(serie.rattrapage.map(function(){ var q=fabriquer(serie.notion,deja); q.reprise=true; return q; }));
+    } else return fin();
+  }
+  var q=serie.qs[serie.i], total=serie.qs.length;
+  var h='<div class="entete-q"><div class="jauge"><span style="width:'+Math.round(serie.i/total*100)+'%"></span></div>'+
+        '<span class="compteur">'+(serie.i+1)+' / '+total+'</span></div>';
+  if(q.reprise) h+='<p class="doux">On y revient, avec une autre question.</p>';
+  h+='<div class="carte-q"><p class="theme">'+echappe(serie.mode==="controle"?"Test":q.notion)+'</p><p class="enonce">'+echappe(q.q)+'</p>'+
+     (q.fr?'<p class="fr">'+echappe(q.fr)+'</p>':'');
+  if(q.image) h+=image(q.image);
+  if(q.indice) h+='<p class="indice">« '+echappe(q.indice)+' »</p>';
+  if(q.grand && !q.cacheTexte) h+='<span class="grand">'+(q.motAccent?motAccent(q.motAccent):echappe(q.grand))+'</span>';
+  if(q.audio){
+    h+='<button class="btn-son" type="button" id="b-audio">🔊 Listen</button>';
+    if(q.lent) h+='<button class="btn-son" type="button" id="b-lent">🐢 Slowly</button>';
+  }
+  h+='<p class="info" id="info"></p></div>';
+
+  if(q.type==="qcm"){
+    q.ordre=melange(q.options);
+    h+='<div class="choix">'+q.ordre.map(function(o,k){ return '<button class="btn" data-k="'+k+'">'+echappe(o)+'</button>'; }).join("")+'</div>';
+  } else if(q.type==="images"){
+    q.ordre=melange(q.options);
+    h+='<div class="choix images">'+q.ordre.map(function(m,k){ return '<button class="btn" data-k="'+k+'" aria-label="image '+(k+1)+'">'+image(m)+'</button>'; }).join("")+'</div>';
+  } else if(q.type==="oral"){
+    h+='<div id="f">'+zoneOrale()+'</div>';
+  } else {
+    h+='<div class="saisie" id="f">'+champSaisie("in","Your answer")+'<button class="btn plein" type="button" id="valider">Check</button></div>';
+  }
+  h+='<div id="retour"></div>';
+  page(h,true);
+
+  if(q.audio){
+    $("b-audio").onclick=function(){ parler(q.audio,$("b-audio")); };
+    if(q.lent) $("b-lent").onclick=function(){ parler(q.audio,$("b-lent"),true); };
+    setTimeout(function(){ parler(q.audio,$("b-audio")); },350);
+  }
+  if(q.type==="qcm" || q.type==="images"){
+    [].forEach.call(document.querySelectorAll(".choix .btn"),function(b){ b.onclick=function(){ repondre(q.ordre[+b.dataset.k], b); }; });
+  } else if(q.type==="oral"){
+    brancherOral(q);
+  } else {
+    var valider=function(){ var v=$("in").value; if(v.trim() && !$("in").disabled) repondre(v); };
+    $("valider").onclick=valider;
+    $("in").onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); valider(); } };
+    if(!q.audio) setTimeout(function(){ try{ $("in").focus({preventScroll:true}); }catch(e){} },50);
+  }
+}
+
+/* ----- Questions orales : micro, ou à défaut auto-correction avec le modèle ----- */
+function zoneOrale(){
+  if(MICRO_KO) return '<div class="auto" id="auto"><p><b>Say it out loud!</b> <span class="doux">Dis le mot à voix haute, puis écoute le modèle.</span></p>'+
+    '<button class="btn plein centre" type="button" id="b-modele">🔊 Listen to the model</button></div>';
+  return '<div class="zone-micro"><button class="micro" type="button" id="b-micro">🎤 Speak!</button><p class="doux" style="font-size:15px;margin-top:6px">Appuie, puis parle.</p>'+
+    '<p class="entendu cache" id="entendu"></p><div class="rangee cache" id="apres"><button class="btn centre" type="button" id="b-encore">🎤 Again</button>'+
+    '<button class="btn plein centre" type="button" id="b-check">Check</button></div></div>';
+}
+function brancherOral(q){
+  if(MICRO_KO){
+    $("b-modele").onclick=function(){
+      parler(q.dire);
+      $("auto").innerHTML=blocPron(q.dire)+'<p style="margin-top:10px">Tu avais bien dit ça, en appuyant sur la syllabe rouge ?</p>'+
+        '<div class="rangee"><button class="btn centre" type="button" id="b-non">✗ No</button><button class="btn plein centre" type="button" id="b-oui">✓ Yes</button></div>';
+      $("b-oui").onclick=function(){ repondre({auto:true}); };
+      $("b-non").onclick=function(){ repondre({auto:false}); };
+    };
+    return;
+  }
+  var alts=null;
+  var lancer=function(){
+    if(ECOUTE){ try{ ECOUTE.stop(); }catch(e){} return; }
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    $("b-micro").classList.add("ecoute"); $("b-micro").textContent="🎤 I'm listening…"; $("info").textContent="";
+    ECOUTE=ecouterMicro(function(a){
+      if(!$("b-micro")) return;
+      alts=a; $("b-micro").classList.remove("ecoute"); $("b-micro").textContent="🎤 Speak!";
+      $("entendu").innerHTML='J\'ai entendu : <b>« '+echappe(a[0])+' »</b>'; $("entendu").classList.remove("cache");
+      $("apres").classList.remove("cache"); $("b-micro").classList.add("cache");
+    }, function(err){
+      if(!$("b-micro")) return;
+      $("b-micro").classList.remove("ecoute"); $("b-micro").textContent="🎤 Speak!";
+      if(err==="no-speech"||err==="aborted") $("info").textContent="Je n'ai rien entendu. Appuie sur le micro et parle bien fort.";
+      else {
+        MICRO_KO=true;
+        $("f").innerHTML='<p class="info">Le micro ne fonctionne pas ici (autorisation refusée ou navigateur incompatible). Tu vas t\'auto-corriger.</p>'+zoneOrale();
+        brancherOral(q);
+      }
+    });
+  };
+  $("b-micro").onclick=lancer;
+  $("b-encore").onclick=function(){ alts=null; $("apres").classList.add("cache"); $("entendu").classList.add("cache"); $("b-micro").classList.remove("cache"); lancer(); };
+  $("b-check").onclick=function(){ if(alts) repondre({alts:alts}); };
+}
+
+function repondre(donne, bouton){
+  var q=serie.qs[serie.i], ok, txtDonne, txtBonne;
+  if(q.type==="oral"){
+    ok = donne.alts ? oralOk(donne.alts,q.modeles) : donne.auto;
+    txtDonne = donne.alts ? donne.alts[0] : (donne.auto?"(dit à voix haute : juste)":"(dit à voix haute : à revoir)");
+    txtBonne = q.dire;
+  } else if(q.type==="ecrit"){
+    ok=ecritOk(donne,q.modeles); txtDonne=donne.trim(); txtBonne=q.modeles[0];
+  } else if(q.type==="images"){
+    ok = donne===q.r; txtDonne=donne.pic; txtBonne=q.r.pic+" ("+q.dire+")";
+  } else {
+    ok = q.r.indexOf(String(donne))>=0; txtDonne=String(donne); txtBonne=q.options[0];
+  }
+  if(ok && !q.reprise) serie.bon++;
+  if(!ok && !q.reprise){
+    serie.erreurs.push({q:q.q+(q.indice?" → « "+q.indice+" »":q.audio?" → (à l'écoute)":q.image?" → "+q.image.pic:""), donne:txtDonne, bonne:txtBonne, dire:q.dire, notion:q.notion, expl:q.expl});
+    serie.rattrapage.push(1);
+  }
+  [].forEach.call(document.querySelectorAll(".choix .btn, #f input, #f button"),function(el){ el.disabled=true; });
+  var dernier = serie.i+1>=serie.qs.length && (serie.mode==="controle" || serie.enRattrapage || !serie.rattrapage.length);
+  var libSuite = dernier?"See my score":"Next question";
+
+  if(serie.mode==="controle"){
+    if(bouton) bouton.classList.add("choisi");
+    $("retour").innerHTML='<button class="btn plein centre" id="suite">'+libSuite+'</button>';
+    $("suite").onclick=suivante; $("suite").focus({preventScroll:true}); return;
+  }
+  if(bouton){
+    [].forEach.call(document.querySelectorAll(".choix .btn"),function(b,k){
+      var o=q.ordre[k], bon = q.type==="images" ? o===q.r : q.r.indexOf(o)>=0;
+      if(bon) b.classList.add("juste"); else if(b===bouton) b.classList.add("faux");
+    });
+  }
+  var h='<div class="retour '+(ok?"juste":"faux")+'" role="status">'+mascotte(ok?"joie":"encourage")+'<div class="txt"><p class="v">'+(ok?unDe(["Well done!","Great!","Excellent!","Good job!"]):"Not quite…")+'</p>';
+  if(ok) h+='<p>'+echappe(q.bravo)+'</p>';
+  else {
+    if(q.type==="oral" && donne.alts) h+='<p>J\'ai entendu « '+echappe(txtDonne)+' ».</p>';
+    else if(q.type==="ecrit") h+='<p>Tu as écrit « '+echappe(txtDonne)+' ».</p>';
+    h+='<p>La réponse : <b>'+echappe(txtBonne)+'</b></p><p>'+echappe(q.expl)+'</p>';
+    if(q.type==="oral" && donne.alts) h+='<p class="doux" style="font-size:16px">Si tu as bien dit le mot, le micro a pu mal entendre : écoute le modèle, appuie bien sur la syllabe rouge et réessaie à la prochaine question.</p>';
+  }
+  h+='<p style="margin:8px 0 0"><b>Écoute et répète :</b></p>'+blocPron(q.dire);
+  var recopie = !ok && q.type==="ecrit";
+  if(recopie) h+='<div class="recopie"><p>Copy the right answer:</p><div class="saisie">'+champSaisie("rec","Copy")+'</div></div>';
+  h+='</div></div><button class="btn plein centre" id="suite"'+(recopie?' disabled':'')+'>'+libSuite+'</button>';
+  $("retour").innerHTML=h;
+  $("suite").onclick=suivante;
+  if(recopie){
+    var verif=function(){ var okR=ecritOk($("rec").value,[q.modeles[0]]); $("suite").disabled=!okR; return okR; };
+    $("rec").oninput=verif;
+    $("rec").onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); if(verif()) suivante(); } };
+    setTimeout(function(){ try{ $("rec").focus({preventScroll:true}); }catch(e){} },50);
+  } else $("suite").focus({preventScroll:true});
+  parler(q.dire);
+  $("retour").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function suivante(){ serie.i++; question(); }
+
+function fin(){
+  var n=serie.nb, s=serie.bon, r=s/n, h='';
+  var humeur = r>=SEUIL_PRET ? "joie" : "encourage";
+  if(serie.mode==="controle"){
+    var noms=[]; serie.erreurs.forEach(function(e){ if(noms.indexOf(e.notion)<0) noms.push(e.notion); });
+    ecrire("dernier-controle:"+FICHIER,{bon:s,total:n,aRevoir:noms,date:Date.now()});
+    var prev=lire("meilleur:"+FICHIER);
+    if(!prev || r>prev.bon/prev.total) ecrire("meilleur:"+FICHIER,{bon:s,total:n});
+    h+='<h2>Test results</h2><div class="fin-tete">'+mascotte(humeur)+'<p class="score">'+s+' / '+n+'</p></div>'+bilan();
+    h+='<h3>Partie par partie</h3><ul class="revoir">'+NOTIONS.map(function(no){
+      var tot=serie.qs.filter(function(q){ return q.notion===no.nom; }).length;
+      var err=serie.erreurs.filter(function(e){ return e.notion===no.nom; }).length;
+      return '<li>'+echappe(no.nom)+'<span class="'+(err?'ko-doux':'ok')+'">'+(tot-err)+' / '+tot+(err?' : à retravailler':' : réussi')+'</span></li>';
+    }).join("")+'</ul>';
+  } else {
+    ecrire("entr:"+FICHIER+":"+serie.notion.nom,{bon:s,total:n});
+    h+='<h2>'+echappe(serie.notion.nom)+'</h2><div class="fin-tete">'+mascotte(humeur)+'<p class="score">'+s+' / '+n+'</p></div>';
+    h+='<p>'+(s===n?"Perfect! Sans faute.":r>=SEUIL_PRET?"Well done! Relis les corrections ci-dessous.":
+         "Cette partie n'est pas encore sûre. Relis la leçon en écoutant et en répétant les mots, puis recommence : les questions changent à chaque fois.")+'</p>';
+  }
+  if(serie.erreurs.length){
+    h+='<h3>Corrections</h3><ul class="revoir">'+serie.erreurs.map(function(e){
+      return '<li>'+echappe(e.q)+'<span class="ko">'+echappe(e.donne)+'</span><span class="ok">'+echappe(e.bonne)+son(e.dire)+son(e.dire,true)+'</span>'+
+             (serie.mode==="controle"?'<span class="doux">'+echappe(e.expl)+(PRON[e.dire]?' Prononciation : '+echappe(PRON[e.dire]):'')+'</span>':'')+'</li>';
+    }).join("")+'</ul>';
+  }
+  h+='<div class="rangee"><button class="btn plein centre" id="encore">Try again</button><button class="btn centre" id="retour-acc">Contents</button></div>';
+  page(h,true);
+  var m=serie.mode, no=serie.notion;
+  $("encore").onclick=function(){ demarrer(m,no); };
+  $("retour-acc").onclick=accueil;
+}
+
+accueil();
+</script>
+</body>
+</html>
