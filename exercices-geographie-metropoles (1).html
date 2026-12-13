@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les métropoles</title>
+<meta name="theme-color" content="#1f2937">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ====== Couleur de la matière : seule ligne à changer d'une matière à l'autre ====== */
+:root{ --matiere:#1f2937; --matiere-encre:#ffffff; --matiere-fort:#111827; }
+
+/* ====== Style commun « Mes révisions » (identique dans tous les exercices) ====== */
+:root{
+  --papier:#fbfcfe; --carte:#fff; --encre:#1f2a44; --encre-douce:#55607a; --trait:#dde3ee;
+  --juste:#15803d; --juste-voile:#dcfce7; --faux:#b42318; --faux-voile:#fee4e2; --orange:#b45309; --orange-voile:#fef3c7;
+  --titre:"Fredoka","Trebuchet MS",sans-serif; --texte:"Atkinson Hyperlegible",Verdana,sans-serif; --rayon:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font:18px/1.5 var(--texte)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--matiere-fort);outline-offset:2px}
+.cache{display:none!important}
+.couverture{background:var(--matiere);color:var(--matiere-encre);padding:12px 16px 26px;border-bottom:4px solid var(--matiere-fort)}
+.barre-haut{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px;font-size:15px}
+.barre-haut a,.barre-haut button{color:inherit;text-decoration:none;background:none;border:0;padding:6px 0;font-weight:700}
+.etiquette{max-width:640px;margin:0 auto;background:#fff;color:var(--encre);border-radius:10px;padding:14px 18px 16px;box-shadow:0 2px 0 rgba(31,42,68,.18);display:flex;align-items:center;gap:12px}
+.etiquette div{flex:1}
+.etiquette p{margin:0 0 2px;font-size:15px;color:var(--encre-douce)}
+.etiquette h1{font:600 28px/1.15 var(--titre);margin:0}
+.illu{width:78px;height:66px;flex:none}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h2{font:600 23px var(--titre);margin:8px 0 12px}
+h3{font:600 20px var(--titre);margin:18px 0 6px}
+p{margin:0 0 10px}
+.doux{color:var(--encre-douce)}
+.btn{display:block;width:100%;text-align:left;background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:14px 16px;margin:0 0 10px;font-weight:700}
+.btn small{display:block;font-weight:400;color:var(--encre-douce);font-size:15px}
+.btn.plein{background:var(--matiere-fort);color:#fff;border-color:var(--matiere-fort)}
+.btn.plein small{color:inherit;opacity:.85}
+.btn.centre{text-align:center}
+.rangee{display:flex;gap:10px}
+.bilan{border:2px solid var(--trait);border-radius:var(--rayon);padding:12px 16px;margin:0 0 16px;background:var(--carte);display:flex;gap:12px;align-items:center}
+.bilan div{flex:1}
+.bilan p{margin:0}
+.bilan .t{font:600 20px var(--titre);margin-bottom:4px}
+.bilan.travail{border-color:var(--orange);background:var(--orange-voile)}
+.bilan.pret{border-color:var(--juste);background:var(--juste-voile)}
+.entete-q{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.jauge{flex:1;height:10px;background:var(--trait);border-radius:5px;overflow:hidden}
+.jauge span{display:block;height:100%;background:var(--matiere-fort);transition:width .3s}
+.compteur{font-size:15px;color:var(--encre-douce)}
+.carte-q{background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:16px;margin-bottom:14px}
+.carte-q .theme{font-size:15px;color:var(--encre-douce);margin:0 0 4px}
+.carte-q .enonce{font-size:21px;font-weight:700;margin:0}
+.grand{display:block;font:600 25px/1.3 var(--titre);margin-top:8px}
+.choix .btn{font-weight:400}
+.choix .btn.juste{border-color:var(--juste);background:var(--juste-voile)}
+.choix .btn.faux{border-color:var(--faux);background:var(--faux-voile)}
+.choix .btn.choisi{border-color:var(--matiere-fort);background:#f3f4f6}
+.saisie{display:flex;gap:8px;margin-bottom:10px}
+.saisie input{flex:1;min-width:0;padding:14px;border:2px solid var(--trait);border-radius:var(--rayon);background:#fff;font-size:20px}
+.saisie input:focus{border-color:var(--matiere-fort);outline:none}
+.saisie .btn{width:auto;margin:0;text-align:center}
+.retour{border-radius:var(--rayon);padding:14px 16px;margin:4px 0 14px;border-left:6px solid;display:flex;gap:12px;align-items:flex-start}
+.retour div{flex:1}
+.retour.juste{background:var(--juste-voile);border-color:var(--juste)}
+.retour.faux{background:var(--faux-voile);border-color:var(--faux)}
+.retour .v{font:600 21px var(--titre);margin:0 0 4px}
+.score{font:700 44px var(--titre);margin:0;color:var(--matiere-fort)}
+.fin-tete{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.revoir{list-style:none;padding:0}
+.revoir li{padding:10px 0;border-bottom:1px dashed var(--trait)}
+.revoir li span{display:block}
+.revoir .ok{color:var(--juste);font-weight:700}
+.revoir .ko{color:var(--faux);text-decoration:line-through}
+.revoir .ko-doux{color:var(--orange);font-weight:700}
+.revoir .doux{font-size:16px}
+.lecon{background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:4px 16px 12px;margin-bottom:14px}
+.lecon b{color:var(--matiere-fort)}
+.lecon .ex{background:#f3f4f6;border-radius:8px;padding:8px 10px;margin:6px 0 10px}
+.lecon .rappel{font:600 18px var(--titre);color:var(--matiere-fort);margin:16px 0 6px}
+.mascotte{width:58px;height:58px;flex:none}
+.retour .mascotte,.fin-tete .mascotte{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ====== Propre à cet exercice : décor ville, cartes, croquis, documents ====== */
+body{background:#f6f7f9}
+.couverture{background:var(--matiere) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60'%3E%3Cg fill='%23374151'%3E%3Crect x='4' y='30' width='14' height='30'/%3E%3Crect x='22' y='14' width='12' height='46'/%3E%3Crect x='38' y='36' width='18' height='24'/%3E%3Crect x='60' y='22' width='10' height='38'/%3E%3Crect x='74' y='6' width='14' height='54'/%3E%3Crect x='92' y='32' width='16' height='28'/%3E%3Crect x='112' y='18' width='12' height='42'/%3E%3Crect x='128' y='40' width='20' height='20'/%3E%3Crect x='152' y='26' width='12' height='34'/%3E%3Crect x='168' y='36' width='10' height='24'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom}
+.doc{background:#fffdf5;border:2px solid #e7dfc4;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:17px;font-weight:400}
+.doc .titre-doc{font:600 17px var(--titre);color:#7c5a12;margin:0 0 6px}
+.doc p{margin:0 0 6px}
+.doc svg.scene{display:block;width:100%;height:auto;border-radius:8px;margin-top:4px;background:#fff}
+.champs{margin-bottom:10px}
+.champ{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.champ span{flex:1;font-weight:700}
+.champ span.num{flex:none;width:26px;color:var(--encre-douce)}
+.champ input,.champ select{flex:1.4;min-width:0;padding:11px 12px;border:2px solid var(--trait);border-radius:var(--rayon);background:#fff;font-size:18px}
+.champ input:focus,.champ select:focus{border-color:var(--matiere-fort);outline:none}
+.champ .juste{border-color:var(--juste)!important;background:var(--juste-voile)!important}
+.champ .faux{border-color:var(--faux)!important;background:var(--faux-voile)!important}
+.detail{margin:4px 0 8px;padding-left:0;list-style:none}
+.detail li{margin:2px 0}
+mark.cle{background:#fde68a;color:inherit;padding:0 3px;border-radius:4px;font-weight:700}
+.lecon .ldef{margin:6px 0}
+.lecon svg.scene{display:block;width:100%;height:auto;margin:6px 0 10px}
+.lecon ul{margin:0 0 10px;padding-left:20px}
+.trois{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+@media (min-width:700px){.trois{grid-template-columns:1fr 2fr 2fr}}
+.trois .col{background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:12px 14px}
+.trois .tc{font:600 15px var(--titre);color:var(--matiere-fort);margin:0 0 6px}
+.trois .mot{font:600 25px/1.2 var(--titre);margin:0}
+.trois textarea{display:block;width:100%;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--trait);border-radius:12px;resize:vertical;margin:0 0 10px;background:#fff}
+.trois textarea:focus{border-color:var(--matiere-fort);outline:none}
+.trois textarea.juste{border-color:var(--juste);background:var(--juste-voile)}
+.trois textarea.faux{border-color:var(--faux);background:var(--faux-voile)}
+.trois .def{margin:0 0 8px}
+.detail li.ok{color:var(--juste);font-weight:700}.detail li.ko{color:var(--faux);font-weight:700}
+.fiche table{width:100%;border-collapse:collapse;background:#fff;font-size:15px;margin-bottom:14px}
+.fiche th,.fiche td{border:1px solid #94a3b8;padding:6px 8px;vertical-align:top;text-align:left}
+.fiche th{font:600 15px var(--titre);background:#f3f4f6}
+.fiche td.m{font-weight:700;width:22%}.fiche td.vide{width:40%;height:92px}
+@media print{
+  .couverture,.noprint{display:none!important}
+  body{background:#fff;font-size:12pt}
+  main{max-width:none;padding:0}
+  .fiche td.vide{height:2.8cm}
+  .fiche tr{break-inside:avoid}
+  mark.cle{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="couverture">
+  <div class="barre-haut"><a href="index.html">‹ Mes révisions</a><button id="sommaire" class="cache">Sommaire</button></div>
+  <div class="etiquette">
+    <div><p>Géographie · Chapitre 1</p><h1>Les métropoles</h1></div>
+    <!-- Illustration liée à la leçon : le CBD et ses tours, devant le globe -->
+    <svg class="illu" viewBox="0 0 80 66" aria-hidden="true">
+      <circle cx="46" cy="30" r="26" fill="#bfdbfe"/>
+      <path d="M30 14 q8 4 6 12 q-4 6 2 12 q2 8 -6 10 M54 8 q-6 8 2 14 q8 2 10 10 q-4 8 2 12" stroke="#86efac" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g fill="#374151"><rect x="8" y="30" width="12" height="34"/><rect x="22" y="16" width="12" height="48"/><rect x="36" y="26" width="10" height="38"/><rect x="48" y="38" width="14" height="26"/><rect x="64" y="46" width="12" height="18"/></g>
+      <path d="M28 10 v6" stroke="#374151" stroke-width="2"/>
+      <g fill="#fde68a"><rect x="11" y="34" width="2.5" height="3"/><rect x="15" y="40" width="2.5" height="3"/><rect x="25" y="22" width="2.5" height="3"/><rect x="29" y="30" width="2.5" height="3"/><rect x="25" y="44" width="2.5" height="3"/><rect x="39" y="32" width="2.5" height="3"/><rect x="51" y="44" width="2.5" height="3"/><rect x="56" y="50" width="2.5" height="3"/></g>
+      <path d="M0 64 H80" stroke="#1f2937" stroke-width="2.5"/>
+    </svg>
+  </div>
+</header>
+<main id="page"></main>
+
+<script>
+/* ======================= CONTENU DE L'EXERCICE ======================= */
+var Q_PAR_ENTRAINEMENT = 6;
+var Q_PAR_NOTION_CONTROLE = 3;   /* 6 parties → contrôle de 18 questions */
+var SEUIL_PRET = 0.8;
+
+/* --- Les définitions du cahier. [[...]] = mot clé essentiel.
+       re = ce qu'on cherche dans la définition écrite par l'élève (sans accents ni majuscules), une expression par mot clé. --- */
+var DEF = {
+  metropole:{mot:"Une métropole", def:"Une [[grande ville]] qui concentre [[la population]], [[les activités]] et les [[fonctions de commandement]] ; elle [[attire]] et [[rayonne]] : elle est attractive.",
+    re:[/grand\w* ville/,/population|habitant/,/activite/,/commandement/,/attir|attract/,/rayonn/]},
+  urbanisation:{mot:"L'urbanisation", def:"L'[[augmentation de la population urbaine]] et la [[transformation d'un espace rural en un espace urbain]].",
+    re:[/(augment|hausse|plus)\w*\b.*(urbain|ville)/,/rural\w*\b.*(urbain|ville)/]},
+  agglomeration:{mot:"Une agglomération", def:"Une [[ville]] et ses [[banlieues]].", re:[/ville/,/banlieue/]},
+  affaires:{mot:"Un quartier d'affaires", def:"Un quartier constitué de [[grandes tours]] où se concentrent [[les banques]], [[les bureaux]], les commerces de luxe et les grands hôtels. Aux États-Unis, il s'appelle [[CBD]] (central business district).",
+    re:[/tour|gratte ciel|building|immeuble/,/banque/,/bureau/,/\bcbd\b|central business/]},
+  banlieue:{mot:"Une banlieue", def:"Les [[espaces habités]] qui [[entourent une grande ville]] et qui [[en dépendent]].",
+    re:[/habit/,/(entour|autour)\w*\b.*ville|ville\b.*(entour|autour)/,/depend/]},
+  periurbain:{mot:"Un espace périurbain", def:"Un espace [[autour d'une grande ville]] (péri = autour).", re:[/(autour|entour)\w*\b.*ville/]},
+  pendulaires:{mot:"Les migrations pendulaires", def:"Des [[déplacements]] [[quotidiens]].", re:[/deplac|trajet|aller|voyag/,/quotidien|chaque jour|tous les jours|journalier/]},
+  exode:{mot:"L'exode rural", def:"Les [[populations rurales]] sont [[attirées par les métropoles]] et partent vivre en ville.",
+    re:[/rura|campagn/,/(attir|part|quitt|vien|vont|va |arriv|install|demenag)\w*\b.*(ville|metropole|urbain)/]},
+  cosmopolite:{mot:"Un lieu cosmopolite", def:"Un lieu qui accueille des [[personnes d'origines diverses]].",
+    re:[/(origine|pays|nationalit|monde|culture)\w*\b.*(divers|different|plusieurs|tous|entier)|(divers|different|plusieurs|tous)\w*\b.*(origine|pays|nationalit|culture)/]},
+  aise:{mot:"Aisé", def:"[[Riche]], à l'aise financièrement.", re:[/riche|aise|argent|financ/]},
+  moyenne:{mot:"La classe moyenne", def:"Entre la population [[riche]] et la population [[pauvre]].", re:[/riche|aise/,/pauvre|modeste/]}
+};
+function defHtml(D){ return D.def.replace(/\[\[(.+?)\]\]/g,'<mark class="cle">$1</mark>'); }
+function defTxt(D){ return D.def.replace(/\[\[|\]\]/g,""); }
+function clesDe(D){ return D.def.match(/\[\[(.+?)\]\]/g).map(function(x){ return x.slice(2,-2); }); }
+function normT(s){ return String(s).toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
+function analyseDef(D,txt){ var n=" "+normT(txt)+" "; return D.re.map(function(re){ return re.test(n); }); }
+function ligneDef(k){ return '<p class="ldef"><b>'+DEF[k].mot+'</b> : '+defHtml(DEF[k])+'</p>'; }
+/* réponses acceptées quand on demande le mot à partir de la définition */
+var MOT_R = {
+  metropole:["métropole","une métropole"], urbanisation:["urbanisation"], agglomeration:["agglomération","agglomération urbaine"],
+  affaires:["quartier d'affaires","quartier des affaires","cbd","central business district"], banlieue:["banlieue","banlieues"],
+  periurbain:["espace périurbain","périurbain","espaces périurbains"], pendulaires:["migrations pendulaires","migration pendulaire"],
+  exode:["exode rural"], cosmopolite:["cosmopolite","lieu cosmopolite","lieux cosmopolites"], aise:["aisé","aisée","aisés"],
+  moyenne:["classe moyenne","classes moyennes"]
+};
+
+/* --- Les métropoles de la carte du cours (taille du cercle = carte distribuée en classe) --- */
+var VILLES = {
+  tokyo:{nom:"Tokyo",lab:"Tokyo",r:["tokyo"],lon:139.7,lat:35.7,t:30,pays:"le Japon",rp:["japon"],cont:"Asie",oc:"Pacifique",dx:7,dy:2},
+  delhi:{nom:"Delhi",lab:"Delhi",r:["delhi","new delhi","dehli","new dehli","deli"],lon:77.2,lat:28.6,t:20,pays:"l'Inde",rp:["inde"],cont:"Asie",oc:null,dx:-6,dy:-6},
+  shanghai:{nom:"Shanghai",lab:"Shanghai",r:["shanghai","changhai","shangai","chang hai"],lon:121.5,lat:31.2,t:20,pays:"la Chine",rp:["chine"],cont:"Asie",oc:"Pacifique",dx:-2,dy:10},
+  saopaulo:{nom:"São Paulo",lab:"São Paulo",r:["sao paulo","sao paolo","san paulo"],lon:-46.6,lat:-23.5,t:20,pays:"le Brésil",rp:["bresil"],cont:"Amérique du Sud",oc:"Atlantique",dx:5,dy:3},
+  mexico:{nom:"Mexico",lab:"Mexico",r:["mexico","mexico city","ciudad de mexico","mexico ville"],lon:-99.1,lat:19.4,t:20,pays:"le Mexique",rp:["mexique"],cont:"Amérique du Nord",oc:null,dx:-24,dy:8},
+  caire:{nom:"Le Caire",lab:"Le Caire",r:["le caire","caire"],lon:31.2,lat:30,t:20,pays:"l'Égypte",rp:["egypte"],cont:"Afrique",oc:null,dx:-28,dy:6},
+  mumbai:{nom:"Mumbai",lab:"Mumbai",r:["mumbai","bombay","mumbay"],lon:72.8,lat:19,t:20,pays:"l'Inde",rp:["inde"],cont:"Asie",oc:"Indien",dx:-26,dy:6},
+  pekin:{nom:"Pékin (Beijing)",lab:"Pékin",r:["pekin","beijing","peking","bejing"],lon:116.4,lat:39.9,t:20,pays:"la Chine",rp:["chine"],cont:"Asie",oc:"Pacifique",dx:-24,dy:-5},
+  newyork:{nom:"New York",lab:"New York",r:["new york","newyork","new york city","nyc"],lon:-74,lat:40.7,t:20,pays:"les États-Unis",rp:["etats unis","usa","etats unis d amerique","us"],cont:"Amérique du Nord",oc:"Atlantique",dx:5,dy:-4},
+  lagos:{nom:"Lagos",lab:"Lagos",r:["lagos"],lon:3.4,lat:6.5,t:20,pays:"le Nigeria",rp:["nigeria"],cont:"Afrique",oc:"Atlantique",dx:4,dy:9},
+  paris:{nom:"Paris",lab:"Paris",r:["paris"],lon:2.35,lat:48.85,t:10,pays:"la France",rp:["france"],cont:"Europe",oc:null,dx:-6,dy:-5}
+};
+var CLES_V = Object.keys(VILLES);
+var CONTINENTS = ["Amérique du Nord","Amérique du Sud","Europe","Afrique","Asie","Océanie"];
+var OCEANS = ["Atlantique","Pacifique","Indien","Arctique"];
+function rOc(o){ return [o,"océan "+o]; }
+var R_CONT = {"Amérique du Nord":["amérique du nord","amerique nord"],"Amérique du Sud":["amérique du sud","amerique sud"],"Europe":["europe"],
+  "Afrique":["afrique"],"Asie":["asie"],"Océanie":["océanie","oceanie"]};
+
+/* --- Fond de carte simplifié (dessin original, projection simple longitude/latitude) --- */
+var POLY = {
+  nam:[[-165,65],[-140,70],[-95,72],[-75,70],[-62,58],[-56,51],[-66,45],[-70,42],[-76,38],[-81,31],[-80,25],[-83,29],[-90,29],[-97,27],[-97,21],[-91,19],[-87,21],[-88,16],[-83,10],[-78,8],[-80,7],[-86,11],[-92,15],[-105,20],[-110,24],[-112,30],[-117,32],[-121,35],[-124,40],[-124,48],[-131,55],[-146,60],[-158,57],[-165,61]],
+  gro:[[-55,61],[-43,60],[-22,70],[-18,79],[-40,83],[-60,82],[-72,78],[-56,70]],
+  isl:[[-24,64],[-14,64],[-13,66],[-22,66.5]],
+  sam:[[-78,8],[-62,10],[-51,4],[-50,0],[-35,-6],[-39,-14],[-41,-22],[-48,-26],[-53,-34],[-58,-38],[-65,-41],[-66,-47],[-69,-52],[-68,-55],[-73,-52],[-74,-45],[-72,-30],[-71,-18],[-76,-13],[-81,-5],[-80,0]],
+  afr:[[-17,21],[-17,14],[-12,8],[-8,4.5],[0,5.5],[6,4.5],[9,4],[10,0],[12,-6],[13,-12],[12,-17],[15,-26],[18,-33],[22,-34],[27,-33],[32,-28],[35,-23],[35,-18],[40,-15],[40,-10],[39,-5],[43,1],[47,5],[51,11],[44,11],[43,12],[39,17],[35,24],[33,29],[32,31],[25,32],[20,31],[15,32],[10,34],[11,37],[3,37],[-5,36],[-10,31],[-13,27]],
+  mad:[[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]],
+  eur:[[-9,37],[-9,43],[-2,44],[-1,46],[-4,48],[2,51],[5,53],[8,54],[9,57],[11,56],[12,54],[19,55],[24,58],[22,60],[18,60],[19,63],[25,65],[22,66],[17,62],[18,59],[11,59],[6,58],[5,62],[13,68],[20,70],[30,71],[40,68],[45,68],[60,70],[70,73],[80,73],[100,77],[115,74],[140,72],[160,70],[180,68],[180,62],[170,60],[163,58],[156,51],[155,59],[143,59],[137,54],[142,52],[140,47],[135,43],[130,42],[129,36],[126,35],[126,38],[121,40],[119,37],[122,32],[121,28],[117,23],[110,21],[107,21],[106,17],[109,12],[105,9],[103,10],[100,13],[100,8],[104,1],[101,3],[98,8],[98,16],[94,17],[92,22],[87,21],[80,15],[80,10],[77,8],[73,16],[70,21],[67,25],[57,25],[52,28],[48,30],[48,28],[50,26],[51,24],[56,26],[57,23],[59,22],[55,17],[52,16],[45,13],[43,13],[40,16],[39,21],[35,28],[33,31],[35,33],[36,36],[30,36],[27,37],[26,40],[23,40],[22,37],[21,38],[19,42],[13,45],[12,44],[16,41],[18,40],[16,38],[15,38],[12,42],[10,44],[7,44],[3,43],[0,40],[-1,37],[-5,36]],
+  uk:[[-5,50],[1,51],[2,53],[0,54],[-2,56],[-2,58],[-5,58],[-6,56],[-3,55],[-4,53],[-5,52]],
+  irl:[[-10,52],[-6,52],[-6,55],[-8,55],[-10,54]],
+  jap:[[130,31],[132,34],[135,34],[140,35],[141,38],[142,41],[140,41],[139,38],[136,37],[133,35],[130,34]],
+  hok:[[140,42],[143,42],[145,44],[142,45],[140,43]],
+  sum:[[95,5],[98,4],[106,-6],[102,-5],[95,2]], bor:[[109,1],[117,7],[119,1],[116,-4],[110,-3]], jav:[[105,-6],[114,-7],[114,-8.5],[106,-7.5]],
+  ngu:[[131,-1],[141,-3],[150,-10],[141,-9],[135,-4]],
+  aus:[[114,-22],[122,-18],[126,-14],[131,-11],[137,-12],[136,-15],[141,-17],[142,-11],[146,-19],[153,-25],[153,-29],[150,-37],[146,-39],[140,-38],[135,-34],[131,-31],[124,-34],[116,-35],[115,-30]],
+  nz:[[172,-34],[178,-38],[174,-41],[167,-46],[171,-44]]
+};
+var CONT_POLY = {"Amérique du Nord":["nam","gro"],"Amérique du Sud":["sam"],"Afrique":["afr","mad"],"Océanie":["aus","ngu","nz"]};
+var POS_OCEAN = {Atlantique:[-38,22],Pacifique:[-140,0],Indien:[78,-24],Arctique:[10,80]};
+function px(lon,lat){ return [(lon+170).toFixed(1),(84-lat).toFixed(1)]; }
+function poly(k,fill){ return '<polygon points="'+POLY[k].map(function(p){ return px(p[0],p[1]).join(","); }).join(" ")+'" fill="'+fill+'" stroke="#6b7280" stroke-width=".5" stroke-linejoin="round"/>'; }
+function txt(x,y,t,o){ o=o||{};
+  return '<text x="'+x+'" y="'+y+'" font-size="'+(o.taille||6.5)+'" font-weight="700" text-anchor="'+(o.ancre||"start")+'" font-family="Atkinson Hyperlegible,Verdana,sans-serif" fill="'+(o.coul||"#1f2a44")+'" stroke="#fff" stroke-width="2" paint-order="stroke"'+(o.ital?' font-style="italic"':'')+'>'+t+'</text>'; }
+/* o.noms : noms des villes ; o.marque : ville à trouver ; o.ocean : océan à trouver ; o.cont : continent coloré ; o.oceans : noms des océans */
+function carte(o){
+  o=o||{}; var h='<rect width="350" height="142" fill="#e0f2fe"/>';
+  var colorie=o.cont?CONT_POLY[o.cont]:[];
+  Object.keys(POLY).forEach(function(k){ h+=poly(k, colorie.indexOf(k)>=0?"#fbbf24":"#f5f5f0"); });
+  /* tropiques et équateur */
+  [[23.4,"Tropique du Cancer"],[0,"Équateur"],[-23.4,"Tropique du Capricorne"]].forEach(function(l){ var y=(84-l[0]).toFixed(1);
+    h+='<line x1="0" y1="'+y+'" x2="350" y2="'+y+'" stroke="#94a3b8" stroke-width=".4" stroke-dasharray="2 2"/>'; });
+  if(o.oceans) OCEANS.forEach(function(oc){ var p=px(POS_OCEAN[oc][0],POS_OCEAN[oc][1]); h+=txt(p[0],p[1],"Océan "+oc,{ancre:"middle",coul:"#1d4ed8",ital:1,taille:6}); });
+  if(o.ocean){ var p=px(POS_OCEAN[o.ocean][0],POS_OCEAN[o.ocean][1]);
+    h+='<circle cx="'+p[0]+'" cy="'+(p[1]-2)+'" r="9" fill="#dc2626"/>'+txt(p[0],+p[1]+1.5,"?",{ancre:"middle",coul:"#fff",taille:11}); }
+  if(o.villes!==false) CLES_V.forEach(function(k){ var v=VILLES[k], p=px(v.lon,v.lat), r=v.t===30?5:v.t===20?3.6:2.5;
+    var m=o.marque===k;
+    h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+(m?"#dc2626":"#fff")+'" stroke="'+(m?"#7f1d1d":"#111827")+'" stroke-width="1.1"/>';
+    if(m) h+=txt(+p[0]+v.dx,+p[1]+v.dy,"?",{coul:"#dc2626",taille:10});
+    else if(o.noms) h+=txt(+p[0]+v.dx,+p[1]+v.dy,v.lab,{coul:"#b91c1c"});
+  });
+  return '<svg class="scene" viewBox="0 0 350 142" role="img" aria-label="Carte des grandes métropoles du monde">'+h+'</svg>';
+}
+function docCarte(o,titre){ return '<div class="doc"><p class="titre-doc">Document : '+(titre||"quelques grandes métropoles du monde")+'</p>'+carte(o)+'</div>'; }
+
+/* --- Croquis d'une agglomération urbaine (celui du cahier) --- */
+var ZONES = {cbd:"Le CBD (quartier d'affaires)", peri:"Les quartiers péricentraux", ban:"La banlieue", mig:"Les migrations pendulaires"};
+var R_ZONES = {cbd:["cbd","quartier d'affaires","quartier des affaires","le cbd","central business district","centre"],
+  peri:["quartiers péricentraux","quartier péricentral","péricentraux","pericentral"],
+  ban:["banlieue","la banlieue","banlieues"],
+  mig:["migrations pendulaires","migration pendulaire","déplacements quotidiens"]};
+function badge(x,y,n){ return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#fff" stroke="#111827" stroke-width="1.6"/>'+
+  '<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="13" font-weight="700" font-family="Atkinson Hyperlegible,Verdana,sans-serif" fill="#111827">'+n+'</text>'; }
+function croquis(num){
+  var h='<defs><marker id="pa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111827"/></marker></defs>'+
+    '<rect width="260" height="215" fill="#fff"/>'+
+    '<circle cx="110" cy="100" r="90" fill="#9ca3af" stroke="#4b5563"/><circle cx="110" cy="100" r="55" fill="#d1d5db" stroke="#4b5563"/><circle cx="110" cy="100" r="20" fill="#1f2937"/>';
+  [[110,76,110,13],[89,112,33,144],[131,111,195,140]].forEach(function(l){
+    h+='<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[3]+'" stroke="#111827" stroke-width="2" marker-start="url(#pa)" marker-end="url(#pa)"/>'; });
+  if(num){
+    h+=badge(110,100,num.cbd)+badge(80,84,num.peri)+badge(158,48,num.ban)+badge(214,150,num.mig);
+  } else {
+    h+='<text x="110" y="104" text-anchor="middle" font-size="11" font-weight="700" font-family="Atkinson Hyperlegible,Verdana,sans-serif" fill="#fff">CBD</text>'+txt(110,67,"Quartiers péricentraux",{ancre:"middle",taille:9})+
+       txt(110,27,"La banlieue",{ancre:"middle",taille:9})+
+       '<line x1="14" y1="205" x2="44" y2="205" stroke="#111827" stroke-width="2" marker-start="url(#pa)" marker-end="url(#pa)"/>'+txt(52,209,"Les migrations pendulaires",{taille:9});
+  }
+  return '<svg class="scene" viewBox="0 0 260 215" role="img" aria-label="Croquis d\'une agglomération urbaine" style="max-width:360px">'+h+'</svg>';
+}
+
+/* --- Un paysage de métropole à décrire plan par plan (dessin original) --- */
+var PLANS = ["un parc avec des arbres et quelques immeubles bas","un fleuve","les gratte-ciel du quartier d'affaires","la banlieue au loin, au bord d'un autre fleuve"];
+var SVG_PAYSAGE = (function(){
+  var h='<rect width="360" height="230" fill="#dbeafe"/>';
+  h+='<rect y="60" width="360" height="16" fill="#cbd5e1"/>';
+  for(var x=4;x<360;x+=14){ h+='<rect x="'+x+'" y="64" width="9" height="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width=".6"/><path d="M'+(x-1)+' 64 L'+(x+4.5)+' 59 L'+(x+10)+' 64z" fill="#b45309" opacity=".7"/>'; }
+  h+='<rect y="76" width="360" height="7" fill="#93c5fd"/>';
+  h+='<rect y="83" width="360" height="70" fill="#e5e7eb"/>';
+  var tours=[[52,90,22],[78,58,18],[100,36,26],[130,70,16],[150,22,24],[178,48,20],[202,30,28],[234,64,18],[256,80,22],[282,98,18],[304,110,20]];
+  tours.forEach(function(t,i){ var c=i%2?"#64748b":"#475569";
+    h+='<rect x="'+t[0]+'" y="'+t[1]+'" width="'+t[2]+'" height="'+(153-t[1])+'" fill="'+c+'"/>';
+    for(var y=t[1]+6;y<148;y+=9) for(var xx=t[0]+3;xx<t[0]+t[2]-3;xx+=6) h+='<rect x="'+xx+'" y="'+y+'" width="3" height="4" fill="#cbd5e1" opacity=".75"/>';
+  });
+  h+='<path d="M161 22 V8" stroke="#475569" stroke-width="2"/>';
+  h+='<rect y="153" width="360" height="27" fill="#60a5fa"/>';
+  h+='<path d="M20 163 q8 -4 16 0 M120 170 q8 -4 16 0 M250 162 q8 -4 16 0" stroke="#bfdbfe" stroke-width="2" fill="none"/>';
+  h+='<path d="M196 166 H236 L230 174 H202 Z" fill="#f97316"/><rect x="206" y="159" width="14" height="7" fill="#fff"/>';
+  h+='<rect y="180" width="360" height="50" fill="#86efac"/>';
+  h+='<path d="M150 230 Q170 205 210 190 Q240 182 260 180" stroke="#fde68a" stroke-width="7" fill="none"/>';
+  [[30,198],[64,206],[96,196],[128,214],[268,204],[300,196],[226,216]].forEach(function(a){
+    h+='<rect x="'+(a[0]-2)+'" y="'+a[1]+'" width="4" height="12" fill="#7c4a1e"/><circle cx="'+a[0]+'" cy="'+(a[1]-4)+'" r="10" fill="#16a34a"/>'; });
+  h+='<rect x="2" y="184" width="22" height="26" fill="#f87171"/><rect x="326" y="182" width="30" height="30" fill="#fca5a5"/><rect x="332" y="188" width="5" height="5" fill="#fff"/><rect x="344" y="188" width="5" height="5" fill="#fff"/>';
+  return '<svg class="scene" viewBox="0 0 360 230" role="img" aria-label="Paysage d\'une métropole">'+h+'</svg>';
+})();
+function docPaysage(){ return '<div class="doc"><p class="titre-doc">Document : paysage d\'une métropole (dessin)</p>'+SVG_PAYSAGE+'</div>'; }
+var NOM_PLAN = ["1er plan","2e plan","3e plan","4e plan (arrière-plan)"];
+
+/* --- Documents texte (écrits pour l'exercice, à partir de faits connus) --- */
+var ATTR_FAUX = ["Parce que les logements y sont bon marché et confortables pour tous","Parce que la vie y est plus calme qu'à la campagne",
+  "Parce qu'il n'y a ni embouteillages ni pollution","Parce qu'il y fait toujours beau"];
+var NON_PREUVES = ["La ville possède un grand parc","La ville est au bord de l'eau","Il y fait chaud en été","On y trouve des arbres et des jardins"];
+var DOCS = [
+  {v:"newyork", titre:"New York, une ville-monde",
+   texte:"New York est la plus grande ville des États-Unis. À Manhattan, le quartier d'affaires de Wall Street rassemble de grandes banques et la Bourse de New York, l'une des plus importantes du monde. La ville accueille aussi le siège de l'ONU, de grandes universités comme Columbia et des théâtres célèbres à Broadway. Des millions de touristes la visitent chaque année. On y parle des centaines de langues : des habitants venus du monde entier s'y côtoient.",
+   preuves:["Le siège de l'ONU se trouve dans la ville","La Bourse de New York est l'une des plus importantes du monde","De grandes banques sont réunies à Wall Street"],
+   attr:["Pour ses universités, ses théâtres et ses emplois","Pour faire des études dans ses grandes universités"],
+   mot:{q:"Quel mot du cours décrit une ville où vivent des habitants venus du monde entier (dernière phrase) ?", r:MOT_R.cosmopolite, aff:"cosmopolite",
+        expl:"Une ville qui accueille des personnes d'origines diverses est un lieu cosmopolite."}},
+  {v:"mumbai", titre:"Mumbai, capitale économique de l'Inde",
+   texte:"Mumbai est la capitale économique de l'Inde. Son quartier d'affaires accueille la Bourse de Bombay et les sièges de grandes entreprises indiennes. Son port est l'un des plus actifs du pays et la ville est le centre du cinéma indien (Bollywood). Chaque année, des milliers d'habitants des campagnes viennent s'y installer pour trouver du travail. Beaucoup vivent dans des bidonvilles, comme Dharavi, à côté de quartiers très riches.",
+   preuves:["La ville accueille la Bourse et les sièges de grandes entreprises","Son port est l'un des plus actifs du pays","C'est le centre du cinéma indien"],
+   attr:["Pour trouver du travail","Parce qu'elle offre des emplois aux habitants des campagnes"],
+   mot:{q:"Des habitants des campagnes viennent s'installer en ville. Comment appelle-t-on ce phénomène ?", r:MOT_R.exode, aff:"l'exode rural",
+        expl:"Dans les pays en développement, les métropoles attirent les populations rurales : c'est l'exode rural."}},
+  {v:"lagos", titre:"Lagos, une métropole qui grandit très vite",
+   texte:"Lagos, au Nigeria, est la plus grande ville d'Afrique de l'Ouest. Son port est le plus important du pays et de nombreuses banques et entreprises y ont leur siège. Sa population augmente très vite : des habitants des campagnes arrivent sans cesse pour chercher du travail. Beaucoup s'installent dans des quartiers précaires, comme Makoko, construit sur pilotis au-dessus de la lagune, où l'accès à l'eau potable et l'évacuation des déchets sont difficiles.",
+   preuves:["Son port est le plus important du pays","De nombreuses banques et entreprises y ont leur siège"],
+   attr:["Pour chercher du travail","Parce qu'on espère y trouver un emploi"],
+   mot:{q:"Comment appelle-t-on un quartier pauvre aux habitations précaires, comme Makoko ?", r:["bidonville","bidonvilles","quartier précaire","habitat précaire","habitations précaires"], aff:"un bidonville",
+        expl:"Dans les pays en développement, des millions d'habitants pauvres vivent dans des habitations précaires, au sein des bidonvilles."}},
+  {v:"tokyo", titre:"Tokyo, une agglomération géante",
+   texte:"Tokyo est l'une des plus grandes agglomérations du monde. Elle accueille le gouvernement du Japon, la Bourse de Tokyo et les sièges de très grandes entreprises. Ses universités et ses musées attirent des étudiants et des visiteurs du monde entier. Chaque matin, des millions d'habitants des banlieues prennent des trains bondés pour venir travailler au centre, puis ils rentrent chez eux le soir.",
+   preuves:["Elle accueille le gouvernement du Japon","Les sièges de très grandes entreprises y sont installés","On y trouve la Bourse de Tokyo"],
+   attr:["Pour ses emplois, ses universités et ses musées","Pour y travailler ou y faire ses études"],
+   mot:{q:"Chaque jour, des habitants font l'aller-retour entre la banlieue et le centre. Comment appelle-t-on ces déplacements ?", r:MOT_R.pendulaires, aff:"les migrations pendulaires",
+        expl:"Les migrations pendulaires sont des déplacements quotidiens, par exemple entre la banlieue (domicile) et le CBD (travail)."}},
+  {v:"saopaulo", titre:"São Paulo, une métropole de contrastes",
+   texte:"São Paulo est la plus grande ville du Brésil. Sur l'avenue Paulista se dressent les tours des banques et des grandes entreprises du pays. Ses universités et ses hôpitaux attirent des habitants de tout le Brésil. Dans le quartier de Morumbi, de luxueux immeubles avec piscine se trouvent juste à côté de la favela de Paraisópolis, où les habitations, souvent précaires, sont entassées.",
+   preuves:["Les tours des banques et des grandes entreprises se dressent sur l'avenue Paulista","Ses universités et ses hôpitaux attirent des habitants de tout le pays"],
+   attr:["Pour ses emplois, ses universités et ses hôpitaux","Parce qu'on y trouve du travail et des services"],
+   mot:{q:"Des immeubles de luxe à côté d'une favela : quel mot du cours décrit cette situation ?", r:["inégalités","inégalité","contrastes","contraste","espace contrasté","espaces contrastés"], aff:"les inégalités (des espaces contrastés)",
+        expl:"Les inégalités sont très importantes dans les métropoles : des quartiers aux habitations luxueuses voisinent avec des quartiers en difficulté."}}
+];
+function docTexte(d){ return '<div class="doc"><p class="titre-doc">Document : '+d.titre+'</p><p>'+d.texte+'</p></div>'; }
+/* Localiser une ville (comme la question 1 des activités) */
+var POSITIONS = ["Nord","Sud","Est","Ouest","Nord-est","Nord-ouest","Sud-est","Sud-ouest"];
+var LOC = {newyork:["Nord-est","Est"], mumbai:["Ouest"], lagos:["Sud-ouest","Sud"], tokyo:["Est"], saopaulo:["Sud-est"], shanghai:["Est"]};
+
+/* --- Situations pour utiliser le vocabulaire --- */
+var SITUATIONS = [
+  ["Chaque matin, Amit quitte sa maison en banlieue de Mumbai pour aller travailler dans le quartier d'affaires, puis il rentre le soir.", MOT_R.pendulaires, "les migrations pendulaires", "Des déplacements quotidiens entre la banlieue et le centre : ce sont des migrations pendulaires."],
+  ["Kofi a quitté son village pour s'installer à Lagos, où il espère trouver du travail.", MOT_R.exode, "l'exode rural", "Un habitant de la campagne attiré par la ville : c'est l'exode rural."],
+  ["À New York, on croise des habitants venus du monde entier et on entend parler des dizaines de langues.", MOT_R.cosmopolite, "cosmopolite", "Une ville qui accueille des personnes d'origines diverses est cosmopolite."],
+  ["Dans ce quartier se dressent de grandes tours où se concentrent les banques et les bureaux.", MOT_R.affaires, "un quartier d'affaires (CBD)", "Grandes tours + banques + bureaux = quartier d'affaires. Aux États-Unis, on dit CBD."],
+  ["En 1950, moins d'une personne sur trois vivait en ville ; aujourd'hui, c'est plus d'une sur deux.", MOT_R.urbanisation, "l'urbanisation", "La population urbaine augmente : c'est l'urbanisation."],
+  ["Autour de la ville, des champs sont remplacés par de nouveaux quartiers d'habitations.", MOT_R.urbanisation.concat(["étalement urbain"]), "l'urbanisation (ou l'étalement urbain)", "Un espace rural transformé en espace urbain : c'est l'urbanisation. La ville s'étend sur ses périphéries : c'est l'étalement urbain."],
+  ["La ville s'étend de plus en plus loin de son centre, sur ses périphéries.", ["étalement urbain","l'étalement urbain"], "l'étalement urbain", "Quand la ville s'étend sur ses périphéries, c'est l'étalement urbain."],
+  ["Dans ce quartier, des milliers de familles pauvres vivent dans des cabanes de tôle, sans eau courante.", ["bidonville","bidonvilles","habitat précaire","habitations précaires","quartier précaire"], "un bidonville", "Des habitations précaires où vivent des habitants pauvres : c'est un bidonville."],
+  ["Paris, ses communes voisines et ses banlieues forment un seul grand ensemble urbain.", MOT_R.agglomeration, "une agglomération", "Une ville et ses banlieues = une agglomération."]
+];
+
+/* --- La leçon (texte du cahier) --- */
+var LECON =
+  '<p class="doux">Les mots <mark class="cle">surlignés</mark> sont les mots clés : ils doivent être dans ta définition.</p>'+
+  '<p class="rappel">I. Les métropoles</p>'+
+  '<p>Pour la première fois dans l\'histoire, la <b>population urbaine</b> est supérieure à la <b>population rurale</b> dans le monde. En 2020, <b>plus d\'une personne sur deux</b> vit en ville ; <b>un urbain sur trois</b> vit dans une métropole. Les villes grandissent : il y a donc une <b>urbanisation</b> du monde.</p>'+
+  '<p>Les métropoles <b>concentrent la population, les activités et les richesses</b> : grandes entreprises, activités financières, universités, musées, centres commerciaux, etc.</p>'+
+  '<div class="ex">'+ligneDef("metropole")+ligneDef("urbanisation")+'</div>'+
+  '<p class="rappel">B. Une diversité d\'habitants et d\'habitantes</p>'+
+  '<p>Les métropoles ont une <b>population importante et variée</b> : des résidents, des migrants pendulaires, des étudiants, des touristes, etc. Dans les <b>pays en développement</b>, elles attirent les populations rurales : c\'est l\'<b>exode rural</b>. Les métropoles accueillent des personnes d\'origines diverses : ce sont des lieux <b>cosmopolites</b>.</p>'+
+  '<div class="ex">'+ligneDef("pendulaires")+ligneDef("exode")+ligneDef("cosmopolite")+ligneDef("aise")+ligneDef("moyenne")+'</div>'+
+  '<p class="rappel">II. Les métropoles, des espaces habités — A. Des villes qui s\'étalent</p>'+
+  '<p>Dans toutes les métropoles, on distingue différents espaces. Le <b>centre-ville</b> est situé dans l\'ancien centre historique ou autour d\'un <b>centre des affaires (CBD)</b>. On s\'y rend pour <b>travailler</b>, faire ses courses, visiter ou se détendre. La ville s\'étend sur les <b>périphéries</b> (espaces qui dépendent du centre) : c\'est l\'<b>étalement urbain</b>, en banlieue et dans les espaces périurbains.</p>'+
+  '<p>Dans les espaces périurbains, le paysage est composé d\'immeubles, de maisons individuelles, de lotissements pavillonnaires ou de bidonvilles. Les habitants se déplacent grâce à divers moyens de transport (voiture, train, métro, bus), mais les <b>embouteillages</b> sont fréquents et génèrent de la <b>pollution</b>.</p>'+
+  '<div class="ex">'+ligneDef("agglomeration")+ligneDef("affaires")+ligneDef("banlieue")+ligneDef("periurbain")+'</div>'+
+  '<p><b>Croquis d\'une agglomération urbaine</b> (à savoir refaire et légender) :</p>'+croquis(null)+
+  '<p class="rappel">III. Les métropoles, des espaces contrastés</p>'+
+  '<p>Les <b>inégalités</b> sont très importantes dans les métropoles : des quartiers avec des habitations luxueuses voisinent des quartiers en difficulté. Dans les pays en développement, des millions d\'habitants pauvres habitent dans des <b>habitations précaires</b> au sein des <b>bidonvilles</b>. L\'accès au logement, l\'approvisionnement en eau, l\'évacuation des déchets sont alors des <b>défis permanents</b>.</p>'+
+  '<p>Partout dans le monde, les métropoles sont de plus en plus confrontées aux <b>changements climatiques</b>.</p>'+
+  '<p class="doux">Vocabulaire : précaire = pauvre ; la précarité = la pauvreté.</p>'+
+  '<p class="rappel">La carte des métropoles (corrigée)</p>'+carte({noms:1,oceans:1})+
+  '<p class="doux">Cercles : petit = plus de 10 millions d\'habitants, moyen = plus de 20 millions, grand = plus de 30 millions (Tokyo).</p>'+
+  '<ul><li><b>Amérique du Nord</b> : New York (États-Unis), Mexico (Mexique)</li><li><b>Amérique du Sud</b> : São Paulo (Brésil)</li>'+
+  '<li><b>Europe</b> : Paris (France)</li><li><b>Afrique</b> : Le Caire (Égypte), Lagos (Nigeria)</li>'+
+  '<li><b>Asie</b> : Delhi et Mumbai (Inde), Pékin et Shanghai (Chine), Tokyo (Japon)</li></ul>'+
+  '<p class="rappel">Méthodes pour l\'étude de document</p>'+
+  '<ul><li><b>Localiser une ville</b> : le continent, le pays, la position dans le pays (nord, sud, est, ouest…), l\'océan le plus proche. Ex. : New York est en Amérique du Nord, aux États-Unis, au <b>nord-est</b> du pays, au bord de l\'océan <b>Atlantique</b>.</li>'+
+  '<li><b>Prouver qu\'une ville est une métropole</b> : relever dans le document au moins 3 éléments qui montrent qu\'elle concentre la population, les activités et les fonctions de commandement (sièges d\'entreprises, Bourse, gouvernement, grandes universités, port…) ou qu\'elle attire. Un parc ou la mer ne sont pas des preuves : il y en a aussi dans les petites villes.</li>'+
+  '<li><b>Décrire un paysage</b> : je décris ce que je vois à chaque plan, en commençant par le <b>1er plan</b> (en bas, le plus proche) jusqu\'au <b>dernier</b> (en haut, le plus loin).</li></ul>';
+
+/* --- Les sous-notions --- */
+var NOTIONS = [
+  { nom:"Écrire les définitions (3 colonnes)", types:[
+    function(){
+      var k=unDe(Object.keys(DEF)), D=DEF[k];
+      return {type:"ecrire", D:D, q:"Écris la définition de mémoire, puis compare avec la correction.", r:[defTxt(D)], bonneHtml:defHtml(D),
+        verif:function(t){ return analyseDef(D,t).every(Boolean); }, cle:"ec"+k,
+        expl:"Mots clés à retenir : "+clesDe(D).join(" · ")+".", bravo:"Tous les mots clés sont dans ta définition."};
+    }
+  ]},
+  { nom:"Utiliser le vocabulaire", types:[
+    function(){
+      var k=unDe(Object.keys(DEF)), D=DEF[k];
+      return {type:"saisie", q:"Quel mot du cours correspond à cette définition ?<br><i>« "+defTxt(D).replace(/ \(péri = autour\)/,"")+" »</i>", r:MOT_R[k], affR:D.mot, cle:"dm"+k,
+        expl:D.mot+" : "+defTxt(D), bravo:"C'est bien : "+D.mot.toLowerCase()+"."};
+    },
+    function(){
+      var s=unDe(SITUATIONS);
+      return {type:"saisie", q:"Quel mot du cours correspond à cette situation ?<br><i>« "+s[0]+" »</i>", r:s[1], affR:s[2], cle:"si"+s[2], expl:s[3], bravo:s[3]};
+    },
+    function(){
+      var bon=unDe([["précaire","pauvre"],["aisé","riche"]]);
+      var opts=bon[0]==="précaire"?["pauvre","riche","ancien","dangereux"]:["riche","pauvre","âgé","pressé"];
+      return {type:"qcm", q:"Que veut dire le mot « "+bon[0]+" » ?", options:opts, r:[bon[1]], cle:"pv"+bon[0],
+        expl:"Dans le cours : précaire = pauvre (la précarité = la pauvreté) ; aisé = riche, à l'aise financièrement.", bravo:"« "+bon[0]+" » = "+bon[1]+"."};
+    },
+    function(){
+      return {type:"saisie", q:"Dans « périurbain », que veut dire « péri » ?", r:["autour","autour de"], cle:"peri",
+        expl:"Péri = autour : un espace périurbain est un espace autour d'une grande ville.", bravo:"Péri = autour."};
+    },
+    function(){
+      var opts=["Entre la population riche et la population pauvre","La population la plus riche","La population la plus pauvre","Les habitants qui vivent au centre-ville"];
+      return {type:"qcm", q:"Qu'est-ce que la classe moyenne ?", options:opts, r:[opts[0]], cle:"cm",
+        expl:"La classe moyenne est entre la population riche (aisée) et la population pauvre.", bravo:"Entre les riches et les pauvres."};
+    }
+  ]},
+  { nom:"Les idées clés du cours", types:[
+    function(){
+      var o=["Plus d'une personne sur deux","Une personne sur dix","Une personne sur quatre","Presque tout le monde (9 sur 10)"];
+      return {type:"qcm", q:"En 2020, dans le monde, combien de personnes vivent en ville ?", options:o, r:[o[0]], cle:"ch1",
+        expl:"Pour la première fois dans l'histoire, la population urbaine dépasse la population rurale : plus d'une personne sur deux vit en ville.", bravo:"Plus d'une personne sur deux."};
+    },
+    function(){
+      var o=["Un urbain sur trois","Un urbain sur dix","Un urbain sur deux","Neuf urbains sur dix"];
+      return {type:"qcm", q:"D'après le cours, combien d'urbains (habitants des villes) vivent dans une métropole ?", options:o, r:[o[0]], cle:"ch2",
+        expl:"Un urbain sur trois vit dans une métropole.", bravo:"Un urbain sur trois."};
+    },
+    function(){
+      var o=["La population, les activités et les richesses","Surtout des champs et des fermes","Seulement les habitants les plus riches","Seulement des monuments anciens"];
+      return {type:"qcm", q:"Que concentrent les métropoles ?", options:o, r:[o[0]], cle:"conc",
+        expl:"Les métropoles concentrent la population, les activités et les richesses : grandes entreprises, activités financières, universités, musées, centres commerciaux…", bravo:"Population, activités et richesses."};
+    },
+    function(){
+      var bon=unDe(["Le siège d'une grande entreprise","Une Bourse (activités financières)","Le siège d'un gouvernement"]);
+      var o=[bon,"Un grand parc","Une plage","Un lotissement de maisons"];
+      return {type:"qcm", q:"Lequel de ces exemples est une <b>fonction de commandement</b> ?", options:o, r:[bon], cle:"fc"+bon,
+        expl:"Une fonction de commandement, c'est un lieu où l'on prend des décisions importantes : sièges de grandes entreprises, Bourse, gouvernement, organisations internationales.", bravo:"On y prend de grandes décisions."};
+    },
+    function(){
+      var o=["Des résidents, des migrants pendulaires, des étudiants, des touristes","Uniquement des habitants très riches","Uniquement des personnes nées dans la ville","Surtout des agriculteurs"];
+      return {type:"qcm", q:"Qui trouve-t-on dans une métropole ?", options:o, r:[o[0]], cle:"pop",
+        expl:"Les métropoles ont une population importante et variée : résidents, migrants pendulaires, étudiants, touristes…", bravo:"Une population importante et variée."};
+    },
+    function(){
+      var o=["Dans les pays en développement","Seulement dans les pays riches","Seulement en Europe","Dans aucun pays aujourd'hui"];
+      return {type:"qcm", q:"Où les métropoles attirent-elles surtout les populations rurales (exode rural) ?", options:o, r:[o[0]], cle:"exo",
+        expl:"Dans les pays en développement, les métropoles attirent les populations rurales : c'est l'exode rural.", bravo:"Dans les pays en développement."};
+    },
+    function(){
+      var o=["Des quartiers en difficulté","D'autres quartiers luxueux uniquement","Des champs et des fermes","Des forêts protégées"];
+      return {type:"qcm", q:"Dans les métropoles, les quartiers aux habitations luxueuses voisinent avec…", options:o, r:[o[0]], cle:"ineg",
+        expl:"Les inégalités sont très importantes : des quartiers luxueux voisinent des quartiers en difficulté. C'est pour cela qu'on parle d'espaces contrastés.", bravo:"Ce sont des espaces contrastés."};
+    },
+    function(){
+      var o=["L'accès au logement, l'approvisionnement en eau, l'évacuation des déchets","Le manque de musées et de théâtres","Le trop grand nombre de gratte-ciel","Le manque de touristes"];
+      return {type:"qcm", q:"Dans les bidonvilles, quels sont les défis permanents ?", options:o, r:[o[0]], cle:"defi",
+        expl:"Dans les bidonvilles, l'accès au logement, l'approvisionnement en eau et l'évacuation des déchets sont des défis permanents.", bravo:"Logement, eau, déchets."};
+    },
+    function(){
+      var o=["Aux changements climatiques","Au manque d'habitants","À la disparition des villes","Au manque de bureaux"];
+      return {type:"qcm", q:"Partout dans le monde, à quoi les métropoles sont-elles de plus en plus confrontées ?", options:o, r:[o[0]], cle:"clim",
+        expl:"Les métropoles sont de plus en plus confrontées aux changements climatiques.", bravo:"Aux changements climatiques."};
+    }
+  ]},
+  { nom:"La carte des métropoles", types:[
+    function(){
+      var k=unDe(CLES_V), v=VILLES[k];
+      return {type:"saisie", q:"Quelle est la métropole marquée d'un point rouge ?", doc:docCarte({marque:k}), r:v.r, affR:v.nom, cle:"cv"+k,
+        expl:"C'est "+v.nom+" ("+v.pays+", "+v.cont+"). Révise la carte du cours : où est chaque métropole, sur quel continent.", bravo:v.nom+", "+v.cont+"."};
+    },
+    function(){
+      var k=unDe(CLES_V), v=VILLES[k];
+      return {type:"saisie", q:"Sur quel continent se trouve <b>"+v.nom+"</b> ?", r:R_CONT[v.cont], affR:v.cont, cle:"ct"+k,
+        expl:v.nom+" est en "+v.cont+(v.cont.indexOf("Amérique")===0?" (précise bien : Amérique du Nord ou Amérique du Sud).":"."), bravo:v.nom+" : "+v.cont+"."};
+    },
+    function(){
+      var k=unDe(CLES_V), v=VILLES[k];
+      return {type:"saisie", q:"Dans quel pays se trouve <b>"+v.nom+"</b> ?", r:v.rp, affR:v.pays, cle:"py"+k,
+        expl:v.nom+" se trouve dans "+v.pays+" ("+v.cont+").", bravo:v.nom+" : "+v.pays+"."};
+    },
+    function(){
+      var ks=CLES_V.filter(function(k){ return VILLES[k].oc; }), k=unDe(ks), v=VILLES[k];
+      return {type:"saisie", q:"Quel océan est le plus proche de <b>"+v.nom+"</b> ?", doc:docCarte({marque:k}), r:rOc(v.oc), affR:"l'océan "+v.oc, cle:"oc"+k,
+        expl:v.nom+" est au bord de l'océan "+v.oc+".", bravo:"Océan "+v.oc+"."};
+    },
+    function(){
+      var o=unDe(OCEANS);
+      return {type:"saisie", q:"Quel est le nom de l'océan marqué d'un point d'interrogation ?", doc:docCarte({ocean:o,villes:false}), r:rOc(o), affR:"l'océan "+o, cle:"on"+o,
+        expl:"C'est l'océan "+o+". Les 4 océans de la carte : Atlantique (entre l'Amérique et l'Europe-Afrique), Pacifique (entre l'Asie et l'Amérique), Indien (au sud de l'Asie), Arctique (au nord).", bravo:"Océan "+o+"."};
+    },
+    function(){
+      var c=unDe(Object.keys(CONT_POLY));
+      return {type:"saisie", q:"Quel est le nom du continent colorié en jaune ?", doc:docCarte({cont:c,villes:false}), r:R_CONT[c], affR:c, cle:"cc"+c,
+        expl:"C'est l'"+c.replace(/^Amérique/,"Amérique")+". Révise les continents (manuel page 191) : Amérique du Nord, Amérique du Sud, Europe, Afrique, Asie, Océanie.", bravo:c+"."};
+    },
+    function(){
+      var o=["Tokyo","New York","Paris","Lagos"];
+      return {type:"qcm", q:"Sur la carte du cours, quelle métropole a le plus grand cercle (plus de 30 millions d'habitants) ?", options:o, r:["Tokyo"], cle:"tk",
+        expl:"Sur la carte du cours, Tokyo (Japon, Asie) a le plus grand cercle : plus de 30 millions d'habitants.", bravo:"Tokyo, au Japon."};
+    },
+    function(){
+      var cont=unDe(["Asie","Afrique","Amérique du Nord"]), bons=CLES_V.filter(function(k){ return VILLES[k].cont===cont; });
+      var bon=VILLES[unDe(bons)].nom, faux=melange(CLES_V.filter(function(k){ return VILLES[k].cont!==cont; })).slice(0,3).map(function(k){ return VILLES[k].nom; });
+      return {type:"qcm", q:"Laquelle de ces métropoles se trouve en <b>"+cont+"</b> ?", options:[bon].concat(faux), r:[bon], cle:"mc"+cont+bon,
+        expl:"En "+cont+" : "+bons.map(function(k){ return VILLES[k].nom; }).join(", ")+".", bravo:bon+" est en "+cont+"."};
+    }
+  ]},
+  { nom:"Le croquis d'une agglomération", types:[
+    function(){
+      var n=melange([1,2,3,4]), num={cbd:n[0],peri:n[1],ban:n[2],mig:n[3]}, ks=["cbd","peri","ban","mig"];
+      var ordre=ks.slice().sort(function(a,b){ return num[a]-num[b]; });
+      return {type:"multi", q:"Complète la légende du croquis.", doc:'<div class="doc"><p class="titre-doc">Croquis d\'une agglomération urbaine</p>'+croquis(num)+'</div>',
+        cle:"lg"+n.join(""), champs:ordre.map(function(k){ return {nom:"N° "+num[k], r:[ZONES[k]], choix:ks.map(function(x){ return ZONES[x]; })}; }),
+        expl:"Au centre le CBD (quartier d'affaires), autour les quartiers péricentraux, puis la banlieue. Les flèches = les migrations pendulaires (déplacements quotidiens entre la banlieue et le centre).",
+        bravo:"Légende complète."};
+    },
+    function(){
+      var n=melange([1,2,3,4]), num={cbd:n[0],peri:n[1],ban:n[2],mig:n[3]}, k=unDe(["cbd","peri","ban","mig"]);
+      return {type:"saisie", q:"Que représente le <b>numéro "+num[k]+"</b> sur ce croquis ?", doc:'<div class="doc"><p class="titre-doc">Croquis d\'une agglomération urbaine</p>'+croquis(num)+'</div>',
+        r:R_ZONES[k], affR:ZONES[k], cle:"nz"+k+num[k],
+        expl:"Le numéro "+num[k]+" : "+ZONES[k].toLowerCase()+". Du centre vers l'extérieur : CBD → quartiers péricentraux → banlieue ; les flèches = migrations pendulaires.", bravo:ZONES[k]+"."};
+    },
+    function(){
+      var o=["Des déplacements quotidiens entre la banlieue et le centre","Des habitants qui déménagent à la campagne","Le trajet des touristes en avion","Les routes des camions de marchandises"];
+      return {type:"qcm", q:"Sur le croquis, que représentent les flèches (les migrations pendulaires) ?", doc:'<div class="doc"><p class="titre-doc">Croquis d\'une agglomération urbaine</p>'+croquis(null)+'</div>',
+        options:o, r:[o[0]], cle:"fl", expl:"Les migrations pendulaires sont des déplacements quotidiens : on part le matin de la banlieue vers le centre (pour travailler) et on rentre le soir.", bravo:"Des déplacements quotidiens, comme un pendule."};
+    },
+    function(){
+      var o=["Pour travailler, faire ses courses, visiter ou se détendre","Pour cultiver des champs","Pour habiter dans des maisons individuelles avec jardin","Pour trouver un bidonville"];
+      return {type:"qcm", q:"Pourquoi se rend-on au centre-ville (CBD) ?", options:o, r:[o[0]], cle:"cv",
+        expl:"Le centre-ville est dans l'ancien centre historique ou autour du centre des affaires (CBD) : on s'y rend pour travailler, faire ses courses, visiter ou se détendre.", bravo:"Travail, courses, visites, loisirs."};
+    },
+    function(){
+      var o=["D'immeubles, de maisons individuelles, de lotissements pavillonnaires ou de bidonvilles","De grandes tours de banques et de bureaux","Uniquement de monuments historiques","Uniquement de champs et de forêts"];
+      return {type:"qcm", q:"Dans les espaces périurbains, de quoi le paysage est-il composé ?", options:o, r:[o[0]], cle:"pu",
+        expl:"Dans les espaces périurbains : immeubles, maisons individuelles, lotissements pavillonnaires ou bidonvilles. Les grandes tours de bureaux, c'est le CBD, au centre.", bravo:"Immeubles, maisons, lotissements ou bidonvilles."};
+    },
+    function(){
+      return {type:"saisie", q:"La ville s'étend de plus en plus sur ses périphéries. Comment appelle-t-on ce phénomène ?", r:["étalement urbain","l'étalement urbain"], affR:"l'étalement urbain", cle:"et",
+        expl:"La ville s'étend sur les périphéries (espaces qui dépendent du centre) : c'est l'étalement urbain.", bravo:"L'étalement urbain."};
+    },
+    function(){
+      var o=["Des embouteillages, qui génèrent de la pollution","Le manque total de routes","Il n'y a aucun problème de transport","Les trains vont trop vite"];
+      return {type:"qcm", q:"Dans les métropoles, quel problème posent souvent les déplacements ?", options:o, r:[o[0]], cle:"emb",
+        expl:"Les habitants se déplacent en voiture, train, métro ou bus, mais les embouteillages sont fréquents et génèrent de la pollution.", bravo:"Embouteillages et pollution."};
+    }
+  ]},
+  { nom:"Étude de documents", types:[
+    function(){
+      var k=unDe(Object.keys(LOC)), v=VILLES[k];
+      return {type:"multi", q:"Localise <b>"+v.nom+"</b> (point rouge).", doc:docCarte({marque:k}),
+        cle:"lo"+k, champs:[
+          {nom:"Continent", r:[v.cont], choix:CONTINENTS},
+          {nom:"Pays", r:v.rp, aff:v.pays},
+          {nom:"Position dans le pays", r:LOC[k], choix:POSITIONS},
+          {nom:"Océan le plus proche", r:[v.oc], choix:OCEANS}],
+        expl:v.nom+" : "+v.cont+", "+v.pays+", au "+LOC[k][0].toLowerCase()+" du pays, au bord de l'océan "+v.oc+". Pour la position, regarde où est la ville dans son pays (en haut = nord, à droite = est).",
+        bravo:"Ville bien localisée."};
+    },
+    function(){
+      var d=unDe(DOCS), bon=unDe(d.preuves), f=melange(NON_PREUVES).slice(0,3);
+      return {type:"qcm", q:"Quel élément du document montre que "+VILLES[d.v].nom+" est une <b>métropole</b> ?", doc:docTexte(d), options:[bon].concat(f), r:[bon], cle:"pr"+d.v+bon,
+        expl:"Une preuve, c'est ce qui montre que la ville concentre la population, les activités et les fonctions de commandement, ou qu'elle attire et rayonne. Ici : "+d.preuves.join(" ; ")+". Un parc ou la mer ne prouvent rien : il y en a aussi dans les petites villes.",
+        bravo:"C'est une fonction de commandement ou une activité qui attire."};
+    },
+    function(){
+      var d=unDe(DOCS), bon=unDe(d.attr), f=melange(ATTR_FAUX).slice(0,3);
+      return {type:"qcm", q:"D'après le document, pourquoi "+VILLES[d.v].nom+" attire-t-elle des habitants ?", doc:docTexte(d), options:[bon].concat(f), r:[bon], cle:"at"+d.v+bon,
+        expl:"Une métropole est attractive : elle attire des habitants grâce à ses emplois, ses universités, ses services, ses loisirs. Elle a aussi des difficultés (logement cher ou précaire, embouteillages, pollution).",
+        bravo:"Elle est attractive."};
+    },
+    function(){
+      var d=unDe(DOCS);
+      return {type:"saisie", q:d.mot.q, doc:docTexte(d), r:d.mot.r, affR:d.mot.aff, cle:"mo"+d.v, expl:d.mot.expl, bravo:d.mot.expl};
+    },
+    function(){
+      var i=H(0,3);
+      return {type:"qcm", q:"Décris le paysage : que voit-on au <b>"+NOM_PLAN[i]+"</b> ?", doc:docPaysage(), options:PLANS, r:[PLANS[i]], cle:"pl"+i,
+        expl:"On décrit plan par plan, du bas de l'image (1er plan, le plus proche) vers le haut (le plus loin). 1er plan : "+PLANS[0]+" ; 2e plan : "+PLANS[1]+" ; 3e plan : "+PLANS[2]+" ; 4e plan : "+PLANS[3]+".",
+        bravo:"Bien observé, plan par plan."};
+    },
+    function(){
+      var o=["Au 3e plan","Au 1er plan","Au 2e plan","Au 4e plan (arrière-plan)"];
+      return {type:"qcm", q:"Sur ce paysage, à quel plan se trouve le <b>quartier d'affaires</b> ?", doc:docPaysage(), options:o, r:[o[0]], cle:"pq",
+        expl:"Le quartier d'affaires = les grandes tours (gratte-ciel). Elles sont au 3e plan, derrière le parc (1er plan) et le fleuve (2e plan). Les plans se comptent depuis le bas de l'image.",
+        bravo:"Les gratte-ciel sont au 3e plan."};
+    },
+    function(){
+      var o=["Par le 1er plan (le plus proche), jusqu'au dernier","Par le dernier plan (le plus loin)","Par ce qui est le plus grand","Par le ciel"];
+      return {type:"qcm", q:"Pour décrire un paysage, par quoi commence-t-on ?", options:o, r:[o[0]], cle:"me",
+        expl:"Méthode du cours : je décris ce que je vois à chaque plan, en commençant par le 1er plan, jusqu'au dernier.", bravo:"Du 1er plan au dernier."};
+    }
+  ]}
+];
+/* ===================== FIN DU CONTENU ===================== */
+
+/* ---------------- Pictogramme ville (calme / joie / encourage) ---------------- */
+function mascotte(h){
+  var c=h==="joie"?"var(--juste)":h==="encourage"?"var(--orange)":"var(--matiere-fort)";
+  var fond='<circle cx="32" cy="32" r="29" fill="'+(h==="joie"?"var(--juste-voile)":h==="encourage"?"var(--orange-voile)":"#f3f4f6")+'" stroke="'+c+'" stroke-width="2.5"/>';
+  var ville='<g fill="#475569"><rect x="14" y="30" width="8" height="20"/><rect x="24" y="16" width="9" height="34"/><rect x="35" y="26" width="8" height="24"/></g>'+
+    '<g fill="#fde68a"><rect x="16" y="34" width="2" height="3"/><rect x="27" y="21" width="2" height="3"/><rect x="27" y="29" width="2" height="3"/><rect x="37" y="31" width="2" height="3"/></g>'+
+    '<path d="M12 50 h32" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>';
+  if(h==="joie") return svgM(fond+ville+'<circle cx="46" cy="45" r="9" fill="'+c+'"/><path d="M41.5 45 l3 3 l6 -6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  if(h==="encourage") return svgM(fond+ville+'<circle cx="46" cy="45" r="9" fill="'+c+'"/><path d="M49.8 42.6 A5 5 0 1 0 51 46.5" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M47.2 41.6 L50.2 42.8 L50.6 39.6" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  return svgM(fond+ville);
+}
+function svgM(x){ return '<svg class="mascotte" viewBox="0 0 64 64" aria-hidden="true">'+x+'</svg>'; }
+
+/* ---------------- Outils ---------------- */
+function $(id){ return document.getElementById(id); }
+function H(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function unDe(a){ return a[Math.floor(Math.random()*a.length)]; }
+function melange(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function echappe(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function texte(h){ var d=document.createElement("div"); d.innerHTML=h.replace(/<br\s*\/?>/g," "); return d.textContent.replace(/\s+/g," ").trim(); }
+function lire(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function ecrire(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+var FICHIER = location.pathname.split("/").pop() || "exercices-geographie-metropoles.html";
+if(!/\.html$/.test(FICHIER)) FICHIER="exercices-geographie-metropoles.html";
+
+/* Correction tolérante sur la forme : majuscules, accents, article, tirets, espaces, pluriel.
+   En géographie on évalue la connaissance, pas l'orthographe. */
+function norm(s){
+  s=String(s).toLowerCase().trim().replace(/[’`]/g,"'").replace(/œ/g,"oe");
+  s=s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[«»"“”.,;:!?()]/g," ").trim();
+  s=s.replace(/^(c'est|il est|elle est|ce sont|au|aux|en)\s+/,"").replace(/^(une|un|des|du|de la|de l'|les|la|le|de)\s+/,"").replace(/^(d|l)'\s*/,"");
+  s=s.replace(/^ocean\s+/,"ocean ");
+  s=s.replace(/[-'°]/g," ").replace(/\s+/g,"");
+  if(s.length>3) s=s.replace(/[sx]$/,"");
+  return s;
+}
+function bon(saisie,r){ var n=norm(saisie); return n!=="" && r.some(function(x){ return norm(x)===n; }); }
+function estJuste(saisie,q){ return q.verif ? q.verif(saisie) : bon(saisie,q.r); }
+function bonneTexte(q){ return q.affR || q.r[0]; }
+
+/* ---------- Fabrication d'une série sans répétition ---------- */
+function vues(){ return lire("vues:"+FICHIER) || []; }
+function fabriquer(notion, deja, premier){
+  var hist=vues(), q, essais=0, types=notion.types, d=premier===undefined?H(0,types.length-1):premier;
+  do{ q=types[(d+essais)%types.length](); essais++; }
+  while(essais<40 && (deja[q.cle] || (essais<25 && hist.indexOf(q.cle)>=0)));
+  deja[q.cle]=1; q.notion=notion.nom; return q;
+}
+function memoriser(qs){
+  var h=vues().concat(qs.map(function(q){ return q.cle; }));
+  ecrire("vues:"+FICHIER, h.slice(-150));
+}
+function serieEntrainement(notion){
+  var deja={}, qs=[], d=H(0,notion.types.length-1);
+  for(var i=0;i<Q_PAR_ENTRAINEMENT;i++) qs.push(fabriquer(notion,deja,d+i));
+  return melange(qs);
+}
+function serieControle(){
+  var deja={}, qs=[];
+  NOTIONS.forEach(function(n){ var d=H(0,n.types.length-1); for(var i=0;i<Q_PAR_NOTION_CONTROLE;i++) qs.push(fabriquer(n,deja,d+i)); });
+  return melange(qs);
+}
+
+/* ---------------- Écrans ---------------- */
+var serie=null;
+function page(h,retour){ $("page").innerHTML=h; $("sommaire").classList.toggle("cache",!retour); window.scrollTo(0,0); }
+$("sommaire").onclick=accueil;
+
+function listeNoms(l){ return "<b>"+l.map(echappe).join("</b>, <b>")+"</b>"; }
+function bilan(){
+  var dc=lire("dernier-controle:"+FICHIER);
+  if(!dc) return '<div class="bilan">'+mascotte("calme")+'<div><p class="t">Prêt à commencer</p><p>Relis la leçon, entraîne-toi sur chaque partie, puis fais le contrôle quand tu te sens prêt.</p></div></div>';
+  if(dc.bon/dc.total>=SEUIL_PRET)
+    return '<div class="bilan pret">'+mascotte("joie")+'<div><p class="t">✓ Tu es prêt pour l\'évaluation</p><p>Tu as eu '+dc.bon+' / '+dc.total+' au dernier contrôle.'+
+      (dc.aRevoir&&dc.aRevoir.length ? ' Petit point à relire avant : '+listeNoms(dc.aRevoir)+'.' : '')+'</p></div></div>';
+  return '<div class="bilan travail">'+mascotte("encourage")+'<div><p class="t">Pas encore tout à fait prêt</p><p>Dernier contrôle : '+dc.bon+' / '+dc.total+'. '+
+    (dc.aRevoir&&dc.aRevoir.length ? 'Encore à réviser : '+listeNoms(dc.aRevoir)+'. ' : '')+
+    'Entraîne-toi sur ces parties, puis reviens te tester quand tu te sens prêt.</p></div></div>';
+}
+
+function accueil(){
+  serie=null;
+  var rec=lire("meilleur:"+FICHIER), dc=lire("dernier-controle:"+FICHIER)||{};
+  var h=bilan()+'<button class="btn" id="b-lecon">Relire la leçon<small>Le cours, les définitions (mots clés surlignés), le croquis, la carte et les méthodes</small></button>'+
+    '<button class="btn" id="b-fiche">Fiche papier à imprimer<small>Les définitions en 3 colonnes : le mot, j\'écris, je corrige</small></button>';
+  h+='<h2>S\'entraîner</h2>';
+  NOTIONS.forEach(function(n,i){
+    var e=lire("entr:"+FICHIER+":"+n.nom), arev=dc.aRevoir&&dc.aRevoir.indexOf(n.nom)>=0;
+    h+='<button class="btn'+(arev?' plein':'')+'" data-n="'+i+'">'+echappe(n.nom)+'<small>'+Q_PAR_ENTRAINEMENT+' questions'+
+       (e?' · dernier essai : '+e.bon+' / '+e.total:'')+(arev?' · à revoir':'')+'</small></button>';
+  });
+  var nbC=NOTIONS.length*Q_PAR_NOTION_CONTROLE;
+  h+='<h2>Se tester</h2><button class="btn" id="b-ctrl">Faire le contrôle<small>'+nbC+' questions sur toute la leçon, correction à la fin'+(rec?' · meilleur score : '+rec.bon+' / '+rec.total:'')+'</small></button>';
+  page(h,false);
+  $("b-lecon").onclick=lecon;
+  $("b-fiche").onclick=fiche;
+  [].forEach.call(document.querySelectorAll("[data-n]"),function(b){ b.onclick=function(){ demarrer("entrainement", NOTIONS[+b.dataset.n]); }; });
+  $("b-ctrl").onclick=function(){ demarrer("controle"); };
+}
+
+function fiche(){
+  var ks=melange(Object.keys(DEF));
+  page('<div class="fiche"><h2>Écrire les définitions</h2>'+
+    '<p class="doux noprint">Imprime la fiche (l\'ordre change à chaque fois). Plie la feuille pour cacher la colonne 3, écris chaque définition de mémoire dans la colonne 2, puis déplie et corrige : chaque mot surligné doit être dans ta définition.</p>'+
+    '<table><tr><th>1. Le mot</th><th>2. J\'écris la définition de mémoire</th><th>3. Je corrige</th></tr>'+
+    ks.map(function(k){ return '<tr><td class="m">'+DEF[k].mot+'</td><td class="vide"></td><td class="c">'+defHtml(DEF[k])+'</td></tr>'; }).join("")+
+    '</table><div class="rangee noprint"><button class="btn plein centre" id="imp">Imprimer</button><button class="btn centre" id="ret">Sommaire</button></div></div>', true);
+  $("imp").onclick=function(){ window.print(); };
+  $("ret").onclick=accueil;
+}
+
+function lecon(){
+  page('<div class="lecon">'+LECON+'</div><button class="btn plein centre" id="b-go">Retour au sommaire</button>', true);
+  $("b-go").onclick=accueil;
+}
+
+function demarrer(mode, notion){
+  var qs = mode==="controle" ? serieControle() : serieEntrainement(notion);
+  memoriser(qs);
+  serie={mode:mode, notion:notion, qs:qs, nb:qs.length, i:0, bon:0, erreurs:[], rattrapage:[], enRattrapage:false};
+  question();
+}
+
+function champSaisie(id,label){
+  return '<input id="'+id+'" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" aria-label="'+echappe(label)+'">';
+}
+
+function question(){
+  if(serie.i>=serie.qs.length){
+    if(serie.mode==="entrainement" && !serie.enRattrapage && serie.rattrapage.length){
+      serie.enRattrapage=true;
+      var deja={}; serie.qs.forEach(function(q){ deja[q.cle]=1; });
+      serie.qs=serie.qs.concat(serie.rattrapage.map(function(){ var q=fabriquer(serie.notion,deja); q.reprise=true; return q; }));
+    } else return fin();
+  }
+  var q=serie.qs[serie.i], total=serie.qs.length;
+  var h='<div class="entete-q"><div class="jauge"><span style="width:'+Math.round(serie.i/total*100)+'%"></span></div>'+
+        '<span class="compteur">'+(serie.i+1)+' / '+total+'</span></div>';
+  if(q.reprise) h+='<p class="doux">On y revient, avec une autre question.</p>';
+  if(q.type==="ecrire") return questionEcrire(q,h);
+  h+='<div class="carte-q"><p class="theme">'+echappe(serie.mode==="controle"?"Contrôle":q.notion)+'</p>'+(q.doc||'')+
+     '<p class="enonce"'+(q.doc?' style="margin-top:12px"':'')+'>'+q.q+(q.grand?'<span class="grand">'+echappe(q.grand)+'</span>':'')+'</p></div>';
+  if(q.type==="qcm"){
+    q.ordre=melange(q.options);
+    h+='<div class="choix">'+q.ordre.map(function(o,k){ return '<button class="btn" data-k="'+k+'">'+echappe(o)+'</button>'; }).join("")+'</div>';
+  } else if(q.type==="multi"){
+    h+='<div class="champs" id="f">'+q.champs.map(function(c,k){
+      var lab='<span>'+echappe(c.nom)+'</span>';
+      if(c.choix) return '<label class="champ">'+lab+'<select id="c'+k+'" aria-label="'+echappe(c.nom)+'"><option value="">— choisir —</option>'+
+        c.choix.map(function(o){ return '<option>'+echappe(o)+'</option>'; }).join("")+'</select></label>';
+      return '<label class="champ">'+lab+champSaisie("c"+k,c.nom)+'</label>';
+    }).join("")+'<button class="btn plein centre" type="button" id="valider">Valider</button></div>';
+    q.nbChamps=q.champs.length;
+  } else {
+    h+='<div class="saisie" id="f">'+champSaisie("in","Ta réponse")+'<button class="btn plein" type="button" id="valider">Valider</button></div>';
+  }
+  h+='<div id="retour"></div>';
+  page(h,true);
+  if(q.type==="qcm"){
+    [].forEach.call(document.querySelectorAll(".choix .btn"),function(b){ b.onclick=function(){ repondre(q.ordre[+b.dataset.k], b); }; });
+  } else if(q.nbChamps){
+    var els=[]; for(var k=0;k<q.nbChamps;k++) els.push($("c"+k));
+    var validerM=function(){
+      if(els[0].disabled) return;
+      var vide=els.filter(function(c){ return !c.value.trim(); })[0];
+      if(vide){ vide.focus(); return; }
+      repondre(els.map(function(c){ return c.value; }));
+    };
+    $("valider").onclick=validerM;
+    els.forEach(function(c,k){ if(c.tagName==="INPUT") c.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); if(k<els.length-1 && !els[k+1].value.trim()) els[k+1].focus(); else validerM(); } }; });
+  } else {
+    var valider=function(){ var v=$("in").value; if(v.trim() && !$("in").disabled) repondre(v); };
+    $("valider").onclick=valider;
+    $("in").onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); valider(); } };
+    if(!q.doc) setTimeout(function(){ try{ $("in").focus({preventScroll:true}); }catch(e){} },50);
+  }
+}
+
+/* Écrire une définition : les 3 colonnes (le mot / j'écris de mémoire / je corrige) */
+function questionEcrire(q,h){
+  var ctrl=serie.mode==="controle";
+  h+='<p class="theme">'+echappe(ctrl?"Contrôle":q.notion)+'</p>'+
+    '<div class="trois">'+
+    '<div class="col"><p class="tc">1. Le mot</p><p class="mot">'+echappe(q.D.mot)+'</p></div>'+
+    '<div class="col" id="f"><p class="tc">2. J\'écris la définition de mémoire</p>'+
+      '<textarea id="in" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" aria-label="Ta définition"></textarea>'+
+      '<button class="btn plein centre" type="button" id="valider">Valider</button></div>'+
+    '<div class="col" id="col3"><p class="tc">3. Je corrige</p><p class="doux">'+(ctrl?"La correction sera donnée à la fin du contrôle.":"La correction apparaîtra ici quand tu auras validé.")+'</p></div>'+
+    '</div><div id="retour"></div>';
+  page(h,true);
+  $("valider").onclick=function(){ var v=$("in").value; if(v.trim() && !$("in").disabled) repondre(v); };
+  setTimeout(function(){ try{ $("in").focus({preventScroll:true}); }catch(e){} },50);
+}
+
+function repondre(donne, bouton){
+  var q=serie.qs[serie.i], ok, txtDonne, txtBonne, details=null;
+  if(q.type==="multi"){
+    details=q.champs.map(function(c,k){ return {nom:c.nom, v:donne[k], ok:bon(donne[k],c.r), r:c.aff||c.r[0]}; });
+    ok=details.every(function(d){ return d.ok; });
+    txtDonne=details.map(function(d){ return d.nom+" : "+d.v.trim(); }).join(" · ");
+    txtBonne=details.map(function(d){ return d.nom+" : "+d.r; }).join(" · ");
+  } else if(q.type==="ecrire"){
+    var an=analyseDef(q.D,donne), cles=clesDe(q.D);
+    q.trouves=cles.filter(function(c,i){ return an[i]; }); q.manque=cles.filter(function(c,i){ return !an[i]; });
+    ok=!q.manque.length; txtDonne=donne.trim(); txtBonne=defTxt(q.D);
+  } else {
+    ok=estJuste(donne,q); txtDonne=donne; txtBonne=bonneTexte(q);
+  }
+  if(ok && !q.reprise) serie.bon++;
+  if(!ok && !q.reprise){
+    serie.erreurs.push(q.type==="ecrire"
+      ? {q:"Définition de « "+q.D.mot+" »", donne:txtDonne, bonne:txtBonne, bonneHtml:q.bonneHtml, notion:q.notion, expl:"Mots clés oubliés : "+q.manque.join(" · ")+"."}
+      : {q:texte(q.q)+(q.grand?" → "+q.grand:""), donne:txtDonne, bonne:txtBonne, notion:q.notion, expl:q.expl});
+    serie.rattrapage.push(1);
+  }
+  [].forEach.call(document.querySelectorAll(".choix .btn, #f input, #f select, #f textarea, #f button"),function(el){ el.disabled=true; });
+  var dernier = serie.i+1>=serie.qs.length && (serie.mode==="controle" || serie.enRattrapage || !serie.rattrapage.length);
+
+  if(serie.mode==="controle"){
+    if(bouton) bouton.classList.add("choisi");
+    $("retour").innerHTML='<button class="btn plein centre" id="suite">'+(dernier?"Voir mon résultat":"Question suivante")+'</button>';
+    $("suite").onclick=suivante; $("suite").focus({preventScroll:true}); return;
+  }
+  if(bouton){
+    [].forEach.call(document.querySelectorAll(".choix .btn"),function(b,k){
+      if(q.r.indexOf(q.ordre[k])>=0) b.classList.add("juste"); else if(b===bouton) b.classList.add("faux");
+    });
+  }
+  if(details) details.forEach(function(d,k){ $("c"+k).classList.add(d.ok?"juste":"faux"); });
+  if(q.type==="ecrire"){
+    $("col3").innerHTML='<p class="tc">3. Je corrige</p><p class="def">'+q.bonneHtml+'</p><ul class="detail">'+
+      clesDe(q.D).map(function(c){ var t=q.trouves.indexOf(c)>=0; return '<li class="'+(t?"ok":"ko")+'">'+(t?"✓ ":"✗ ")+echappe(c)+'</li>'; }).join("")+'</ul>';
+    $("in").classList.add(ok?"juste":"faux");
+    $("retour").innerHTML='<div class="retour '+(ok?"juste":"faux")+'" role="status">'+mascotte(ok?"joie":"encourage")+'<div><p class="v">'+(ok?unDe(["Juste !","Bravo !","Exact !"]):"Pas encore complète")+'</p><p>'+
+      (ok?echappe(q.bravo):"Il manque : <b>"+q.manque.map(echappe).join("</b>, <b>")+"</b>. Ce sont les mots surlignés dans la correction : relis-la, puis réécris-la dans ta tête.")+'</p></div></div>'+
+      '<button class="btn plein centre" id="suite">'+(dernier?"Voir mon résultat":"Question suivante")+'</button>';
+    $("suite").onclick=suivante; $("col3").scrollIntoView({block:"start",behavior:"smooth"}); return;
+  }
+  var h='<div class="retour '+(ok?"juste":"faux")+'" role="status">'+mascotte(ok?"joie":"encourage")+'<div><p class="v">'+(ok?unDe(["Juste !","Bravo !","Exact !"]):"Pas tout à fait")+'</p>';
+  if(ok) h+='<p>'+echappe(q.bravo)+'</p>';
+  else if(q.type==="multi") h+='<ul class="detail">'+details.map(function(d){ return '<li>'+(d.ok?'✓ ':'✗ ')+echappe(d.nom)+' : '+(d.ok?echappe(d.v):'tu as mis « '+echappe(d.v)+' », la réponse : <b>'+echappe(d.r)+'</b>')+'</li>'; }).join("")+'</ul><p>'+echappe(q.expl)+'</p>';
+  else h+='<p>Tu as répondu « '+echappe(txtDonne)+' ». La réponse : <b>'+echappe(txtBonne)+'</b></p><p>'+echappe(q.expl)+'</p>';
+  h+='</div></div>';
+  h+='<button class="btn plein centre" id="suite">'+(dernier?"Voir mon résultat":"Question suivante")+'</button>';
+  $("retour").innerHTML=h;
+  $("suite").onclick=suivante;
+  $("suite").focus({preventScroll:true});
+  $("retour").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function suivante(){ serie.i++; question(); }
+
+function fin(){
+  var n=serie.nb, s=serie.bon, r=s/n, h='';
+  var humeur = r>=SEUIL_PRET ? "joie" : "encourage";
+  if(serie.mode==="controle"){
+    var noms=[]; serie.erreurs.forEach(function(e){ if(noms.indexOf(e.notion)<0) noms.push(e.notion); });
+    ecrire("dernier-controle:"+FICHIER,{bon:s,total:n,aRevoir:noms,date:Date.now()});
+    var prev=lire("meilleur:"+FICHIER);
+    if(!prev || r>prev.bon/prev.total) ecrire("meilleur:"+FICHIER,{bon:s,total:n});
+    h+='<h2>Résultat du contrôle</h2><div class="fin-tete">'+mascotte(humeur)+'<p class="score">'+s+' / '+n+'</p></div>'+bilan();
+    h+='<h3>Partie par partie</h3><ul class="revoir">'+NOTIONS.map(function(no){
+      var tot=serie.qs.filter(function(q){ return q.notion===no.nom; }).length;
+      var err=serie.erreurs.filter(function(e){ return e.notion===no.nom; }).length;
+      return '<li>'+echappe(no.nom)+'<span class="'+(err?'ko-doux':'ok')+'">'+(tot-err)+' / '+tot+(err?' : à retravailler':' : réussi')+'</span></li>';
+    }).join("")+'</ul>';
+  } else {
+    ecrire("entr:"+FICHIER+":"+serie.notion.nom,{bon:s,total:n});
+    h+='<h2>'+echappe(serie.notion.nom)+'</h2><div class="fin-tete">'+mascotte(humeur)+'<p class="score">'+s+' / '+n+'</p></div>';
+    h+='<p>'+(s===n?"Sans faute ! Tu maîtrises cette partie.":r>=SEUIL_PRET?"Très bien. Relis les corrections ci-dessous.":
+         "Cette partie n'est pas encore sûre. Relis la leçon et recommence : les questions changent à chaque fois.")+'</p>';
+  }
+  if(serie.erreurs.length){
+    h+='<h3>Corrections</h3><ul class="revoir">'+serie.erreurs.map(function(e){
+      return '<li>'+echappe(e.q)+'<span class="ko">'+echappe(e.donne)+'</span><span class="ok">'+(e.bonneHtml||echappe(e.bonne))+'</span>'+
+             (serie.mode==="controle"?'<span class="doux">'+echappe(e.expl)+'</span>':'')+'</li>';
+    }).join("")+'</ul>';
+  }
+  h+='<div class="rangee"><button class="btn plein centre" id="encore">Recommencer</button><button class="btn centre" id="retour-acc">Sommaire</button></div>';
+  page(h,true);
+  var m=serie.mode, no=serie.notion;
+  $("encore").onclick=function(){ demarrer(m,no); };
+  $("retour-acc").onclick=accueil;
+}
+
+accueil();
+</script>
+</body>
+</html>
