@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le présent par cœur — Allemand</title>
+<meta name="theme-color" content="#f97316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ====== Couleur de la matière : seule ligne à changer ====== */
+:root{ --matiere:#f97316; --matiere-encre:#1f2a44; --matiere-fort:#9a3412; }
+
+/* ====== Style commun « Mes révisions » ====== */
+:root{
+  --papier:#fbfcfe; --carte:#fff; --encre:#1f2a44; --encre-douce:#55607a; --trait:#dde3ee;
+  --juste:#15803d; --juste-voile:#dcfce7; --faux:#b42318; --faux-voile:#fee4e2; --orange:#b45309; --orange-voile:#fef3c7;
+  --titre:"Fredoka","Trebuchet MS",sans-serif; --texte:"Atkinson Hyperlegible",Verdana,sans-serif; --rayon:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font:18px/1.5 var(--texte)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid var(--matiere-fort);outline-offset:2px}
+.cache{display:none!important}
+.couverture{background:var(--matiere);color:var(--matiere-encre);padding:12px 16px 26px;border-bottom:4px solid var(--matiere-fort)}
+.barre-haut{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 14px;font-size:15px}
+.barre-haut a,.barre-haut button{color:inherit;text-decoration:none;background:none;border:0;padding:6px 0;font-weight:700}
+.etiquette{max-width:640px;margin:0 auto;background:#fff;color:var(--encre);border-radius:10px;padding:14px 18px 16px;box-shadow:0 2px 0 rgba(31,42,68,.18);display:flex;align-items:center;gap:12px}
+.etiquette div{flex:1}
+.etiquette p{margin:0 0 2px;font-size:15px;color:var(--encre-douce)}
+.etiquette h1{font:600 26px/1.15 var(--titre);margin:0}
+.illu{width:96px;height:64px;flex:none}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h2{font:600 23px var(--titre);margin:8px 0 12px}
+h3{font:600 20px var(--titre);margin:18px 0 6px}
+p{margin:0 0 10px}
+.doux{color:var(--encre-douce)}
+.btn{display:block;width:100%;text-align:left;background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:14px 16px;margin:0 0 10px;font-weight:700}
+.btn small{display:block;font-weight:400;color:var(--encre-douce);font-size:15px}
+.btn.plein{background:var(--matiere);color:var(--matiere-encre);border-color:var(--matiere-fort)}
+.btn.plein small{color:inherit;opacity:.85}
+.btn.centre{text-align:center}
+.rangee{display:flex;gap:10px}
+.bilan{border:2px solid var(--trait);border-radius:var(--rayon);padding:12px 16px;margin:0 0 16px;background:var(--carte);display:flex;gap:12px;align-items:center}
+.bilan div{flex:1}
+.bilan p{margin:0}
+.bilan .t{font:600 20px var(--titre);margin-bottom:4px}
+.bilan.travail{border-color:var(--orange);background:var(--orange-voile)}
+.bilan.pret{border-color:var(--juste);background:var(--juste-voile)}
+.entete-q{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.jauge{flex:1;height:10px;background:var(--trait);border-radius:5px;overflow:hidden}
+.jauge span{display:block;height:100%;background:var(--matiere-fort);transition:width .3s}
+.compteur{font-size:15px;color:var(--encre-douce)}
+.carte-q{background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:16px;margin-bottom:14px}
+.carte-q .theme{font-size:15px;color:var(--encre-douce);margin:0 0 4px}
+.carte-q .enonce{font-size:20px;font-weight:700;margin:0}
+.grand{display:block;font:600 25px/1.3 var(--titre);margin-top:10px}
+.choix .btn{font-weight:400}
+.choix .btn.juste{border-color:var(--juste);background:var(--juste-voile)}
+.choix .btn.faux{border-color:var(--faux);background:var(--faux-voile)}
+.choix .btn.choisi{border-color:var(--matiere-fort);background:#f8fafc}
+.saisie{display:flex;gap:8px;margin-bottom:8px}
+.saisie input{flex:1;min-width:0;padding:14px;border:2px solid var(--trait);border-radius:var(--rayon);background:#fff;font-size:20px}
+.saisie input:focus{border-color:var(--matiere-fort);outline:none}
+.saisie .btn{width:auto;margin:0;text-align:center}
+.retour{border-radius:var(--rayon);padding:14px 16px;margin:4px 0 14px;border-left:6px solid;display:flex;gap:12px;align-items:flex-start}
+.retour div.txt{flex:1;min-width:0}
+.retour.juste{background:var(--juste-voile);border-color:var(--juste)}
+.retour.faux{background:var(--faux-voile);border-color:var(--faux)}
+.retour .v{font:600 21px var(--titre);margin:0 0 4px}
+.recopie{margin-top:10px}
+.recopie p{margin:0 0 6px;font-weight:700}
+.score{font:700 44px var(--titre);margin:0;color:var(--matiere-fort)}
+.fin-tete{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.revoir{list-style:none;padding:0}
+.revoir li{padding:10px 0;border-bottom:1px dashed var(--trait)}
+.revoir li span{display:block}
+.revoir .ok{color:var(--juste);font-weight:700}
+.revoir .ko{color:var(--faux);text-decoration:line-through}
+.revoir .ko-doux{color:var(--orange);font-weight:700}
+.revoir .doux{font-size:16px}
+.lecon{background:var(--carte);border:2px solid var(--trait);border-radius:var(--rayon);padding:4px 16px 12px;margin-bottom:14px}
+.lecon b{color:var(--matiere-fort)}
+.lecon table{width:100%;border-collapse:collapse;font-size:18px;margin:6px 0 10px}
+.lecon td,.lecon th{border-bottom:1px solid var(--trait);padding:7px 4px;vertical-align:top;text-align:left}
+.lecon th{font-size:17px;font-weight:700}
+.lecon th small{display:block;font-weight:400;font-size:14px;color:var(--encre-douce)}
+.term{color:#c81e1e;font-weight:700}
+.vert{color:var(--juste);font-weight:700}
+.ecoute{border:2px solid var(--trait);background:#fff;border-radius:10px;padding:2px 8px;font-size:15px;margin-top:4px}
+.mascotte{width:58px;height:58px;flex:none}
+.retour .mascotte,.fin-tete .mascotte{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ====== Propre à cet exercice : tout le tableau de conjugaison ====== */
+.tab-conj{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-bottom:12px}
+.tab-conj label{font:600 21px var(--titre);text-align:right;min-width:62px}
+.tab-conj input{width:100%;padding:12px;border:2px solid var(--trait);border-radius:var(--rayon);background:#fff;font-size:20px}
+.tab-conj input:focus{border-color:var(--matiere-fort);outline:none}
+.tab-conj input.ok{border-color:var(--juste);background:var(--juste-voile)}
+.tab-conj input.ko{border-color:var(--faux);background:var(--faux-voile)}
+.lignes-corr{margin:6px 0 4px;padding:0;list-style:none}
+.lignes-corr li{padding:2px 0}
+</style>
+</head>
+<body>
+<header class="couverture">
+  <div class="barre-haut"><a href="index.html">‹ Mes révisions</a><button id="sommaire" class="cache">Sommaire</button></div>
+  <div class="etiquette">
+    <div><p>Allemand</p><h1>Le présent par cœur</h1></div>
+    <!-- Illustration liée à la leçon (sans aucune forme conjuguée) : ballon (spielen), skate (skaten), crayon (zeichnen) -->
+    <svg class="illu" viewBox="0 0 96 64" aria-hidden="true">
+      <!-- ballon -->
+      <circle cx="17" cy="40" r="13" fill="#fff" stroke="#1f2a44" stroke-width="2"/>
+      <path d="M17 33 l6 4.5 -2.3 7 h-7.4 l-2.3 -7 z" fill="#1f2a44"/>
+      <path d="M17 33 V27 M23 37.5 l6 -2 M20.7 44.5 l3.5 5.5 M13.3 44.5 l-3.5 5.5 M11 37.5 l-6 -2" stroke="#1f2a44" stroke-width="1.6"/>
+      <!-- skate -->
+      <path d="M36 44 q-3 0 -4 -4 M58 44 q3 0 4 -4" fill="none" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"/>
+      <rect x="33" y="40" width="28" height="4.5" rx="2" fill="#f97316" stroke="#1f2a44" stroke-width="1.5"/>
+      <circle cx="40" cy="51" r="3.6" fill="#fff" stroke="#1f2a44" stroke-width="2"/>
+      <circle cx="54" cy="51" r="3.6" fill="#fff" stroke="#1f2a44" stroke-width="2"/>
+      <!-- crayon -->
+      <g transform="rotate(20 82 32)">
+        <rect x="77" y="9" width="10" height="30" rx="1.5" fill="#f97316" stroke="#1f2a44" stroke-width="2"/>
+        <rect x="77" y="9" width="10" height="6" fill="#fda4af" stroke="#1f2a44" stroke-width="2"/>
+        <path d="M77 39 L82 50 L87 39 Z" fill="#fde7c4" stroke="#1f2a44" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M80.4 46.5 L82 50 L83.6 46.5 Z" fill="#1f2a44"/>
+      </g>
+    </svg>
+  </div>
+</header>
+<main id="page"></main>
+
+<script>
+/* ======================= CONTENU DE L'EXERCICE ======================= */
+var Q_PAR_ENTRAINEMENT = 6;
+var Q_PAR_NOTION_CONTROLE = 3;
+var SEUIL_PRET = 0.8;
+
+/* Les 5 verbes du cours (ich / du / er-sie) */
+var PERS = ["ich","du","er/sie"];
+var V = {
+  spielen:{f:["spiele","spielst","spielt"], fr:"jouer", rad:"spiel", term:["e","st","t"],
+    e:["spielen : on enlève -en → radical spiel. Avec ich, terminaison -e → ich spiele.",
+       "spielen : radical spiel + terminaison -st avec du → du spielst.",
+       "spielen : radical spiel + terminaison -t avec er / sie → er spielt, sie spielt."]},
+  skaten:{f:["skate","skatest","skatet"], fr:"faire du skate", rad:"skat", term:["e","est","et"],
+    e:["skaten : radical skat + terminaison -e → ich skate.",
+       "Le radical skat finit par t : on ajoute un e (en vert dans le cours) avant -st pour pouvoir le prononcer → du skatest.",
+       "Le radical skat finit par t : on ajoute un e (en vert dans le cours) avant -t, sinon on ne l'entend pas → er / sie skatet (pas skatt)."]},
+  zeichnen:{f:["zeichne","zeichnest","zeichnet"], fr:"dessiner", rad:"zeichn", term:["e","est","et"],
+    e:["zeichnen : on enlève -en → radical zeichn. Avec ich, terminaison -e → ich zeichne.",
+       "Le radical zeichn finit par « chn », impossible à prononcer avec -st : on ajoute un e (en vert dans le cours) → du zeichnest.",
+       "Le radical zeichn finit par « chn » : on ajoute un e (en vert dans le cours) avant -t → er / sie zeichnet."]},
+  sein:{f:["bin","bist","ist"], fr:"être",
+    e:["sein (être) est irrégulier : ich bin. À savoir par cœur.",
+       "sein (être) est irrégulier : du bist. À savoir par cœur.",
+       "sein (être) est irrégulier : er / sie ist. À savoir par cœur."]},
+  haben:{f:["habe","hast","hat"], fr:"avoir",
+    e:["haben (avoir) : radical hab + terminaison -e → ich habe.",
+       "Attention : avec du, le b de haben disparaît → du hast (pas habst).",
+       "Attention : avec er / sie, le b disparaît aussi → er / sie hat (pas habt)."]}
+};
+var REGULIERS = ["spielen"], AVEC_E = ["skaten","zeichnen"];
+var TOUS = ["spielen","skaten","zeichnen","haben","sein"];
+
+/* Leurres = erreurs fréquentes (la bonne réponse est en premier) */
+var LEURRES = {
+  spielen:[["spiele","spielst","spielt","spielen"],["spielst","spielest","spielt","spiele"],["spielt","spielet","spielst","spiele"]],
+  skaten:[["skate","skatest","skatet","skaten"],["skatest","skatst","skatet","skate"],["skatet","skatt","skatest","skate"]],
+  zeichnen:[["zeichne","zeichnest","zeichnet","zeichnen"],["zeichnest","zeichnst","zeichnet","zeichne"],["zeichnet","zeichnt","zeichnest","zeichne"]],
+  sein:[["bin","bist","ist","sein"],["bist","bin","ist","seist"],["ist","bist","bin","seit"]],
+  haben:[["habe","hast","hat","haben"],["hast","habst","hat","habest"],["hat","habt","hast","habet"]]
+};
+/* Compléments pour mettre le verbe dans une petite phrase */
+var COMPL = {
+  spielen:["Fußball","Tennis","Gitarre","Basketball"],
+  skaten:["im Park","gern","jeden Tag"],
+  zeichnen:["ein Bild","gern","eine Katze"],
+  sein:["11 Jahre alt","nett","müde","in Berlin"],
+  haben:["einen Hund","eine Katze","Hunger","Zeit"]
+};
+
+function pron(i){ return i===2 ? unDe(["er","sie"]) : PERS[i]; }
+function modelesForme(v,i,p){ return [V[v].f[i], p+" "+V[v].f[i]]; }
+
+/* Fabriques de questions (chacune tire un verbe dans la liste et une personne au hasard) */
+var T = {
+  conj:function(vs){ return function(){
+    var v=unDe(vs), i=H(0,2), p=pron(i), f=V[v].f[i];
+    return {type:"ecrit", q:"Conjugue le verbe au présent.", grand:p+" … ("+v+")", modeles:modelesForme(v,i,p),
+      cle:"c"+v+p, expl:V[v].e[i], bravo:p+" "+f+"."};
+  }; },
+  term:function(vs){ return function(){
+    var v=unDe(vs), i=H(0,2), p=pron(i), t=V[v].term[i];
+    return {type:"ecrit", q:"Écris la terminaison du verbe.", grand:p+" "+V[v].rad+"___ ("+v+")", modeles:[t],
+      cle:"t"+v+p, expl:V[v].e[i], bravo:p+" "+V[v].f[i]+" : terminaison -"+t+"."};
+  }; },
+  pron:function(vs){ return function(){
+    var v=unDe(vs), i=H(0,2), f=V[v].f[i];
+    return {type:"ecrit", q:"Écris le pronom qui va avec cette forme.", grand:"___ "+f,
+      modeles:i===2?["er","sie","er/sie","er / sie","er ou sie","sie/er"]:[PERS[i]],
+      cle:"p"+v+i, expl:"« "+f+" » va avec "+PERS[i]+". "+V[v].e[i], bravo:PERS[i]+" "+f+"."};
+  }; },
+  qcm:function(vs){ return function(){
+    var v=unDe(vs), i=H(0,2), p=pron(i), f=V[v].f[i];
+    return {type:"qcm", q:"Choisis la forme correcte.", grand:p+" … ("+v+")", options:LEURRES[v][i], r:[f],
+      cle:"q"+v+p, expl:V[v].e[i], bravo:p+" "+f+"."};
+  }; },
+  phrase:function(vs){ return function(){
+    var v=unDe(vs), i=H(0,2), p=pron(i), f=V[v].f[i], c=unDe(COMPL[v]);
+    return {type:"ecrit", q:"Complète avec le verbe au présent.", grand:maj(p)+" ___ "+c+". ("+v+")", modeles:[f],
+      cle:"s"+v+p+c, expl:V[v].e[i], bravo:maj(p)+" "+f+" "+c+"."};
+  }; },
+  inf:function(vs){ return function(){
+    var v=unDe(vs), i=H(0,2), f=V[v].f[i];
+    return {type:"ecrit", q:"Écris l'infinitif de ce verbe.", grand:f, modeles:[v],
+      cle:"i"+f, expl:"« "+f+" » vient du verbe "+v+" ("+V[v].fr+") : ich "+V[v].f[0]+", du "+V[v].f[1]+", er / sie "+V[v].f[2]+".",
+      bravo:f+" → "+v+" ("+V[v].fr+")."};
+  }; },
+  tab:function(desordre){ return function(){
+    var v=unDe(TOUS), p3=unDe(["er","sie"]), ordre=desordre?melange([0,1,2]):[0,1,2];
+    var lignes=ordre.map(function(i){ var p=i===2?p3:PERS[i]; return {i:i, p:p, modeles:modelesForme(v,i,p), f:V[v].f[i]}; });
+    return {type:"tableau", q:desordre?"Conjugue le verbe au présent (attention à l'ordre).":"Écris toute la conjugaison au présent.",
+      grand:v+" ("+V[v].fr+")", lignes:lignes, v:v,
+      cle:"tab"+v+ordre.join("")+p3,
+      expl:"À savoir par cœur : ich "+V[v].f[0]+", du "+V[v].f[1]+", er / sie "+V[v].f[2]+".",
+      bravo:"ich "+V[v].f[0]+", du "+V[v].f[1]+", "+p3+" "+V[v].f[2]+"."};
+  }; }
+};
+
+var NOTIONS = [
+  { nom:"spielen : les terminaisons", types:[T.conj(REGULIERS),T.term(REGULIERS),T.pron(REGULIERS),T.qcm(REGULIERS),T.phrase(REGULIERS)] },
+  { nom:"skaten, zeichnen : le e en plus", types:[T.conj(AVEC_E),T.term(AVEC_E),T.qcm(AVEC_E),T.phrase(AVEC_E),T.pron(AVEC_E)] },
+  { nom:"haben (avoir)", types:[T.conj(["haben"]),T.qcm(["haben"]),T.phrase(["haben"]),T.inf(["haben"]),T.pron(["haben"])] },
+  { nom:"sein (être)", types:[T.conj(["sein"]),T.qcm(["sein"]),T.phrase(["sein"]),T.inf(["sein"]),T.pron(["sein"])] },
+  { nom:"Tout le tableau par cœur", types:[T.tab(false),T.tab(false),T.tab(true)] }
+];
+
+function ligneLecon(v,i){
+  var x=V[v], f=x.f[i];
+  if(!x.rad) return '<span class="term">'+f+'</span>';
+  var t=x.term[i];
+  if(t.length>1 && t.charAt(0)==="e" && AVEC_E.indexOf(v)>=0) return x.rad+'<span class="vert">e</span><span class="term">'+t.slice(1)+'</span>';
+  return x.rad+'<span class="term">'+t+'</span>';
+}
+function tableLecon(vs){
+  var h='<table><tr><th></th>'+vs.map(function(v){
+    return '<th lang="de">'+v+'<small>'+V[v].fr+'</small><button type="button" class="ecoute" data-dire="'+v+'">🔊 écouter</button></th>';
+  }).join("")+'</tr>';
+  [0,1,2].forEach(function(i){
+    h+='<tr><td lang="de">'+PERS[i]+'</td>'+vs.map(function(v){
+      var x=ligneLecon(v,i);
+      if(v==="haben" && i===0) x='hab<span class="term">e</span>';
+      return '<td lang="de">'+x+'</td>';
+    }).join("")+'</tr>';
+  });
+  return h+'</table>';
+}
+var LECON =
+  '<h3>1. Les verbes réguliers</h3>'+
+  '<p>On enlève <b>-en</b> à l\'infinitif → il reste le <b>radical</b> (spiel, skat, zeichn). On ajoute la <b>terminaison</b> : <b>ich → -e</b>, <b>du → -st</b>, <b>er / sie → -t</b>.</p>'+
+  tableLecon(["spielen","skaten","zeichnen"])+
+  '<p>⚠ Quand le radical finit par <b>t</b> (skat) ou par <b>chn</b> (zeichn), on ajoute un <span class="vert">e</span> avant -st et -t pour pouvoir prononcer : du skat<span class="vert">e</span>st, er zeichn<span class="vert">e</span>t. Pas avec ich.</p>'+
+  '<h3>2. sein (être) et haben (avoir)</h3>'+
+  tableLecon(["sein","haben"])+
+  '<p>⚠ <b>sein</b> est irrégulier : <b>ich bin, du bist, er / sie ist</b>.<br>⚠ <b>haben</b> : le <b>b</b> disparaît avec du et er / sie : <b>du hast, er / sie hat</b>.</p>';
+/* ===================== FIN DU CONTENU ===================== */
+
+/* ---------------- Voix (modèle de prononciation) ---------------- */
+function dire(t){
+  try{
+    if(!window.speechSynthesis) return;
+    var u=new SpeechSynthesisUtterance(t); u.lang="de-DE"; u.rate=.85;
+    var voix=speechSynthesis.getVoices().filter(function(x){ return /^de/i.test(x.lang); });
+    if(voix.length) u.voice=voix[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function texteVerbe(v){ return v+". Ich "+V[v].f[0]+". Du "+V[v].f[1]+". Er "+V[v].f[2]+". Sie "+V[v].f[2]+"."; }
+
+/* ---------------- Correction écrite ----------------
+   Stricte sur l'orthographe du verbe ; tolérante sur la ponctuation, les espaces,
+   la majuscule du premier mot et un tiret devant une terminaison. */
+function plat(s){ return String(s).toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function motsEcrits(s){ return String(s).replace(/[’`]/g,"'").replace(/^\s*-/,"").replace(/[.!?,;:«»"“”]/g," ").trim().split(/\s+/).filter(Boolean); }
+function statutEcrit(saisie, modeles){
+  var a=motsEcrits(saisie), meilleur="faux", rang={ok:3,casse:2,lettres:1,faux:0};
+  modeles.forEach(function(m){
+    var b=motsEcrits(m), s="ok";
+    if(a.length!==b.length) s="faux";
+    else for(var i=0;i<a.length;i++){
+      var x=a[i], y=b[i];
+      if(i===0){ x=x.toLowerCase(); y=y.toLowerCase(); }
+      if(x===y) continue;
+      if(x.toLowerCase()===y.toLowerCase()){ if(s==="ok") s="casse"; continue; }
+      if(plat(x)===plat(y)){ s="lettres"; continue; }
+      s="faux"; break;
+    }
+    if(rang[s]>rang[meilleur]) meilleur=s;
+  });
+  return meilleur;
+}
+var NOTE_ECRIT = { casse:"Attention aux majuscules : en allemand, les verbes s'écrivent en minuscules." };
+
+/* ---------------- Pictogramme lié à la leçon (mini tableau de conjugaison) ---------------- */
+function mascotte(h){
+  var c=h==="joie"?"var(--juste)":h==="encourage"?"var(--orange)":"var(--matiere-fort)";
+  var fond='<circle cx="32" cy="32" r="29" fill="'+(h==="joie"?"var(--juste-voile)":h==="encourage"?"var(--orange-voile)":"#f1f5f9")+'" stroke="'+c+'" stroke-width="2.5"/>';
+  var tab='<rect x="13" y="15" width="34" height="32" rx="4" fill="#fff" stroke="#1f2a44" stroke-width="2"/>'+
+    '<line x1="13" y1="25.7" x2="47" y2="25.7" stroke="#dde3ee" stroke-width="1.5"/><line x1="13" y1="36.3" x2="47" y2="36.3" stroke="#dde3ee" stroke-width="1.5"/>'+
+    '<rect x="17" y="18.5" width="14" height="4" rx="2" fill="#1f2a44"/><rect x="34" y="18.5" width="8" height="4" rx="2" fill="#f97316"/>'+
+    '<rect x="17" y="29" width="14" height="4" rx="2" fill="#1f2a44"/><rect x="34" y="29" width="8" height="4" rx="2" fill="#f97316"/>'+
+    '<rect x="17" y="39.5" width="14" height="4" rx="2" fill="#1f2a44"/><rect x="34" y="39.5" width="8" height="4" rx="2" fill="#f97316"/>';
+  if(h==="joie") return svgM(fond+tab+'<circle cx="47" cy="48" r="8" fill="'+c+'"/><path d="M43 48 l3 3 l5 -6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  if(h==="encourage") return svgM(fond+tab+'<circle cx="47" cy="48" r="8.5" fill="'+c+'"/><path d="M50.5 45.8 A4.6 4.6 0 1 0 51.6 49.4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M48 44.8 L50.9 46 L51.2 43" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  return svgM(fond+tab);
+}
+function svgM(x){ return '<svg class="mascotte" viewBox="0 0 64 64" aria-hidden="true">'+x+'</svg>'; }
+
+/* ---------------- Outils ---------------- */
+function $(id){ return document.getElementById(id); }
+function H(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function unDe(a){ return a[Math.floor(Math.random()*a.length)]; }
+function maj(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function melange(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function echappe(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function lire(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function ecrire(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+var FICHIER = location.pathname.split("/").pop() || "exercices-allemand-conjugaison-present.html";
+if(!/\.html$/.test(FICHIER)) FICHIER="exercices-allemand-conjugaison-present.html";
+
+/* ---------- Fabrication d'une série sans répétition ---------- */
+function vues(){ return lire("vues:"+FICHIER) || []; }
+function fabriquer(notion, deja, premier){
+  var hist=vues(), q, essais=0, types=notion.types, d=premier===undefined?H(0,types.length-1):premier;
+  do{ q=types[(d+essais)%types.length](); essais++; }
+  while(essais<80 && (deja[q.cle] || (essais<40 && hist.indexOf(q.cle)>=0)));
+  deja[q.cle]=1; q.notion=notion.nom; return q;
+}
+function memoriser(qs){ ecrire("vues:"+FICHIER, vues().concat(qs.map(function(q){ return q.cle; })).slice(-120)); }
+function serieEntrainement(notion){
+  var deja={}, qs=[], d=H(0,notion.types.length-1);
+  for(var i=0;i<Q_PAR_ENTRAINEMENT;i++) qs.push(fabriquer(notion,deja,d+i));
+  return melange(qs);
+}
+function serieControle(){
+  var deja={}, qs=[];
+  NOTIONS.forEach(function(n){ var d=H(0,n.types.length-1); for(var i=0;i<Q_PAR_NOTION_CONTROLE;i++) qs.push(fabriquer(n,deja,d+i)); });
+  return melange(qs);
+}
+
+/* ---------------- Écrans ---------------- */
+var serie=null;
+function page(h,retour){ $("page").innerHTML=h; $("sommaire").classList.toggle("cache",!retour); window.scrollTo(0,0); }
+$("sommaire").onclick=accueil;
+
+function listeNoms(l){ return "<b>"+l.map(echappe).join("</b>, <b>")+"</b>"; }
+function bilan(){
+  var dc=lire("dernier-controle:"+FICHIER);
+  if(!dc) return '<div class="bilan">'+mascotte("calme")+'<div><p class="t">Prêt à commencer</p><p>Relis la leçon, entraîne-toi sur chaque partie, puis fais le contrôle quand tu te sens prêt.</p></div></div>';
+  if(dc.bon/dc.total>=SEUIL_PRET)
+    return '<div class="bilan pret">'+mascotte("joie")+'<div><p class="t">✓ Tu es prêt pour l\'évaluation</p><p>Tu as eu '+dc.bon+' / '+dc.total+' au dernier contrôle.'+
+      (dc.aRevoir&&dc.aRevoir.length ? ' Petit point à relire avant : '+listeNoms(dc.aRevoir)+'.' : '')+'</p></div></div>';
+  return '<div class="bilan travail">'+mascotte("encourage")+'<div><p class="t">Pas encore tout à fait prêt</p><p>Dernier contrôle : '+dc.bon+' / '+dc.total+'. '+
+    (dc.aRevoir&&dc.aRevoir.length ? 'Encore à réviser : '+listeNoms(dc.aRevoir)+'. ' : '')+
+    'Entraîne-toi sur ces parties, puis reviens te tester quand tu te sens prêt.</p></div></div>';
+}
+
+function accueil(){
+  serie=null;
+  var rec=lire("meilleur:"+FICHIER), dc=lire("dernier-controle:"+FICHIER)||{};
+  var h=bilan()+'<button class="btn" id="b-lecon">Relire la leçon<small>spielen, skaten, zeichnen, haben, sein — avec la voix pour écouter</small></button>';
+  h+='<h2>S\'entraîner</h2>';
+  NOTIONS.forEach(function(n,i){
+    var e=lire("entr:"+FICHIER+":"+n.nom), arev=dc.aRevoir&&dc.aRevoir.indexOf(n.nom)>=0;
+    h+='<button class="btn'+(arev?' plein':'')+'" data-n="'+i+'">'+echappe(n.nom)+'<small>'+Q_PAR_ENTRAINEMENT+' questions'+
+       (e?' · dernier essai : '+e.bon+' / '+e.total:'')+(arev?' · à revoir':'')+'</small></button>';
+  });
+  var nbC=NOTIONS.length*Q_PAR_NOTION_CONTROLE;
+  h+='<h2>Se tester</h2><button class="btn" id="b-ctrl">Faire le contrôle<small>'+nbC+' questions sur les 5 verbes, correction à la fin'+(rec?' · meilleur score : '+rec.bon+' / '+rec.total:'')+'</small></button>';
+  page(h,false);
+  $("b-lecon").onclick=lecon;
+  [].forEach.call(document.querySelectorAll("[data-n]"),function(b){ b.onclick=function(){ demarrer("entrainement", NOTIONS[+b.dataset.n]); }; });
+  $("b-ctrl").onclick=function(){ demarrer("controle"); };
+}
+
+function lecon(){
+  page('<div class="lecon">'+LECON+'</div><button class="btn plein centre" id="b-go">Retour au sommaire</button>', true);
+  $("b-go").onclick=accueil;
+  if(!window.speechSynthesis) [].forEach.call(document.querySelectorAll(".ecoute"),function(b){ b.classList.add("cache"); });
+  [].forEach.call(document.querySelectorAll(".ecoute"),function(b){ b.onclick=function(){ dire(texteVerbe(b.dataset.dire)); }; });
+}
+
+function demarrer(mode, notion){
+  var qs = mode==="controle" ? serieControle() : serieEntrainement(notion);
+  memoriser(qs);
+  serie={mode:mode, notion:notion, qs:qs, nb:qs.length, i:0, bon:0, erreurs:[], rattrapage:[], enRattrapage:false};
+  question();
+}
+
+function champSaisie(id,label,cls){
+  return '<input id="'+id+'"'+(cls?' class="'+cls+'"':'')+' type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" lang="de" aria-label="'+label+'">';
+}
+
+function question(){
+  if(serie.i>=serie.qs.length){
+    if(serie.mode==="entrainement" && !serie.enRattrapage && serie.rattrapage.length){
+      serie.enRattrapage=true;
+      var deja={}; serie.qs.forEach(function(q){ deja[q.cle]=1; });
+      serie.qs=serie.qs.concat(serie.rattrapage.map(function(){ var q=fabriquer(serie.notion,deja); q.reprise=true; return q; }));
+    } else return fin();
+  }
+  var q=serie.qs[serie.i], total=serie.qs.length;
+  var h='<div class="entete-q"><div class="jauge"><span style="width:'+Math.round(serie.i/total*100)+'%"></span></div>'+
+        '<span class="compteur">'+(serie.i+1)+' / '+total+'</span></div>';
+  if(q.reprise) h+='<p class="doux">On y revient, avec une autre question.</p>';
+  h+='<div class="carte-q"><p class="theme">'+echappe(serie.mode==="controle"?"Contrôle":q.notion)+'</p><p class="enonce">'+echappe(q.q)+'</p>';
+  if(q.grand) h+='<span class="grand" lang="de">'+echappe(q.grand)+'</span>';
+  h+='</div>';
+
+  if(q.type==="qcm"){
+    q.ordre=melange(q.options);
+    h+='<div class="choix" id="f">'+q.ordre.map(function(o,k){ return '<button class="btn" type="button" lang="de" data-k="'+k+'">'+echappe(o)+'</button>'; }).join("")+'</div>';
+  } else if(q.type==="tableau"){
+    h+='<div id="f"><div class="tab-conj">'+q.lignes.map(function(l,k){
+      return '<label for="t'+k+'" lang="de">'+l.p+'</label>'+champSaisie("t"+k,l.p);
+    }).join("")+'</div><button class="btn plein centre" type="button" id="valider">Valider</button></div>';
+  } else {
+    h+='<div id="f"><div class="saisie">'+champSaisie("in","Ta réponse")+'<button class="btn plein" type="button" id="valider">Valider</button></div></div>';
+  }
+  h+='<div id="retour"></div>';
+  page(h,true);
+
+  if(q.type==="qcm"){
+    [].forEach.call(document.querySelectorAll(".choix .btn"),function(b){ b.onclick=function(){ repondre(q.ordre[+b.dataset.k], b); }; });
+  } else if(q.type==="tableau"){
+    var champs=q.lignes.map(function(l,k){ return $("t"+k); });
+    var validerT=function(){
+      if(champs[0].disabled) return;
+      var vide=champs.filter(function(c){ return !c.value.trim(); })[0];
+      if(vide){ vide.focus(); return; }
+      repondre(champs.map(function(c){ return c.value; }));
+    };
+    $("valider").onclick=validerT;
+    champs.forEach(function(c,k){ c.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); if(k<champs.length-1 && !champs[k+1].value.trim()) champs[k+1].focus(); else validerT(); } }; });
+    setTimeout(function(){ try{ champs[0].focus({preventScroll:true}); }catch(e){} },50);
+  } else {
+    var valider=function(){ var v=$("in").value; if(v.trim() && !$("in").disabled) repondre(v); };
+    $("valider").onclick=valider;
+    $("in").onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); valider(); } };
+    setTimeout(function(){ try{ $("in").focus({preventScroll:true}); }catch(e){} },50);
+  }
+}
+
+function repondre(donne, bouton){
+  var q=serie.qs[serie.i], ok, txtDonne, txtBonne, note=null, fauxLignes=[];
+  if(q.type==="ecrit"){
+    var st=statutEcrit(donne,q.modeles); ok=st==="ok"; note=NOTE_ECRIT[st]||null; txtBonne=q.modeles[0]; txtDonne=String(donne).trim();
+  } else if(q.type==="tableau"){
+    q.lignes.forEach(function(l,k){
+      var okL=statutEcrit(donne[k],l.modeles)==="ok";
+      if(!okL) fauxLignes.push(k);
+      if(serie.mode!=="controle") $("t"+k).classList.add(okL?"ok":"ko");
+    });
+    ok=!fauxLignes.length;
+    txtDonne=q.lignes.map(function(l,k){ return l.p+" "+String(donne[k]).trim().replace(new RegExp("^"+l.p.replace("/","\\/")+"\\s+","i"),""); }).join(", ");
+    txtBonne=q.lignes.map(function(l){ return l.p+" "+l.f; }).join(", ");
+  } else {
+    txtDonne=String(donne).trim(); ok=q.r.indexOf(txtDonne)>=0; txtBonne=q.r[0];
+  }
+  var expl=(note?note+" ":"")+(q.type==="tableau" ? fauxLignes.map(function(k){ return V[q.v].e[q.lignes[k].i]; }).join(" ") || q.expl : q.expl);
+  if(ok && !q.reprise) serie.bon++;
+  if(!ok && !q.reprise){
+    serie.erreurs.push({q:q.q+(q.grand?" → "+q.grand:""), donne:txtDonne, bonne:txtBonne, notion:q.notion, expl:expl});
+    serie.rattrapage.push(1);
+  }
+  [].forEach.call(document.querySelectorAll("#f button, #f input"),function(el){ el.disabled=true; });
+  var dernier = serie.i+1>=serie.qs.length && (serie.mode==="controle" || serie.enRattrapage || !serie.rattrapage.length);
+  var libSuite = dernier?"Voir le résultat":"Question suivante";
+
+  if(serie.mode==="controle"){
+    if(bouton) bouton.classList.add("choisi");
+    $("retour").innerHTML='<button class="btn plein centre" id="suite">'+libSuite+'</button>';
+    $("suite").onclick=suivante; $("suite").focus({preventScroll:true}); return;
+  }
+  if(bouton){
+    [].forEach.call(document.querySelectorAll(".choix .btn"),function(b,k){
+      if(q.r.indexOf(q.ordre[k])>=0) b.classList.add("juste"); else if(b===bouton) b.classList.add("faux");
+    });
+  }
+  var h='<div class="retour '+(ok?"juste":"faux")+'" role="status">'+mascotte(ok?"joie":"encourage")+'<div class="txt"><p class="v">'+(ok?unDe(["Richtig!","Super!","Prima!","Sehr gut!"]):"Pas encore")+'</p>';
+  if(ok) h+='<p lang="de">'+echappe(q.bravo)+'</p>';
+  else if(q.type==="tableau"){
+    h+='<p>La bonne conjugaison :</p><ul class="lignes-corr" lang="de">'+q.lignes.map(function(l,k){
+      return '<li>'+(fauxLignes.indexOf(k)>=0?'✗ ':'✓ ')+l.p+' <b>'+echappe(l.f)+'</b></li>'; }).join("")+'</ul><p>'+echappe(expl)+'</p>';
+  }
+  else h+='<p>Tu as répondu « '+echappe(txtDonne)+' ».</p><p>La réponse : <b lang="de">'+echappe(txtBonne)+'</b></p><p>'+echappe(expl)+'</p>';
+
+  /* Recopie : la ou les formes fausses */
+  var aRecopier=[];
+  if(!ok && q.type==="ecrit") aRecopier=[{label:"", modele:q.modeles[0]}];
+  if(!ok && q.type==="tableau") aRecopier=fauxLignes.map(function(k){ var l=q.lignes[k]; return {label:l.p, modele:l.f, modeles:l.modeles}; });
+  if(aRecopier.length){
+    h+='<div class="recopie"><p>Recopie '+(aRecopier.length>1?"les bonnes formes":"la bonne réponse")+' :</p>';
+    if(q.type==="tableau") h+='<div class="tab-conj">'+aRecopier.map(function(r,k){ return '<label for="rec'+k+'" lang="de">'+r.label+'</label>'+champSaisie("rec"+k,"Recopie"); }).join("")+'</div>';
+    else h+='<div class="saisie">'+champSaisie("rec0","Recopie")+'</div>';
+    h+='</div>';
+  }
+  h+='</div></div><button class="btn plein centre" id="suite"'+(aRecopier.length?' disabled':'')+'>'+libSuite+'</button>';
+  $("retour").innerHTML=h;
+  $("suite").onclick=suivante;
+  if(aRecopier.length){
+    var verif=function(){
+      var tous=aRecopier.every(function(r,k){ return statutEcrit($("rec"+k).value, r.modeles||[r.modele])==="ok"; });
+      $("suite").disabled=!tous; return tous;
+    };
+    aRecopier.forEach(function(r,k){
+      var c=$("rec"+k); c.oninput=verif;
+      c.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); if(verif()) suivante(); else if($("rec"+(k+1))) $("rec"+(k+1)).focus(); } };
+    });
+    setTimeout(function(){ try{ $("rec0").focus({preventScroll:true}); }catch(e){} },50);
+  } else $("suite").focus({preventScroll:true});
+  $("retour").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function suivante(){ serie.i++; question(); }
+
+function fin(){
+  var n=serie.nb, s=serie.bon, r=s/n, h='';
+  var humeur = r>=SEUIL_PRET ? "joie" : "encourage";
+  if(serie.mode==="controle"){
+    var noms=[]; serie.erreurs.forEach(function(e){ if(noms.indexOf(e.notion)<0) noms.push(e.notion); });
+    ecrire("dernier-controle:"+FICHIER,{bon:s,total:n,aRevoir:noms,date:Date.now()});
+    var prev=lire("meilleur:"+FICHIER);
+    if(!prev || r>prev.bon/prev.total) ecrire("meilleur:"+FICHIER,{bon:s,total:n});
+    h+='<h2>Résultat du contrôle</h2><div class="fin-tete">'+mascotte(humeur)+'<p class="score">'+s+' / '+n+'</p></div>'+bilan();
+    h+='<h3>Partie par partie</h3><ul class="revoir">'+NOTIONS.map(function(no){
+      var tot=serie.qs.filter(function(q){ return q.notion===no.nom; }).length;
+      var err=serie.erreurs.filter(function(e){ return e.notion===no.nom; }).length;
+      return '<li>'+echappe(no.nom)+'<span class="'+(err?'ko-doux':'ok')+'">'+(tot-err)+' / '+tot+(err?' : à retravailler':' : réussi')+'</span></li>';
+    }).join("")+'</ul>';
+  } else {
+    ecrire("entr:"+FICHIER+":"+serie.notion.nom,{bon:s,total:n});
+    h+='<h2>'+echappe(serie.notion.nom)+'</h2><div class="fin-tete">'+mascotte(humeur)+'<p class="score">'+s+' / '+n+'</p></div>';
+    h+='<p>'+(s===n?"Sans faute ! Sehr gut!":r>=SEUIL_PRET?"Très bien. Relis les corrections ci-dessous.":
+         "Cette partie n'est pas encore sûre. Relis la leçon et recommence : les questions changent à chaque fois.")+'</p>';
+  }
+  if(serie.erreurs.length){
+    h+='<h3>Corrections</h3><ul class="revoir">'+serie.erreurs.map(function(e){
+      return '<li>'+echappe(e.q)+'<span class="ko">'+echappe(e.donne)+'</span><span class="ok">'+echappe(e.bonne)+'</span>'+
+             (serie.mode==="controle"?'<span class="doux">'+echappe(e.expl)+'</span>':'')+'</li>';
+    }).join("")+'</ul>';
+  }
+  h+='<div class="rangee"><button class="btn plein centre" id="encore">Recommencer</button><button class="btn centre" id="retour-acc">Sommaire</button></div>';
+  page(h,true);
+  var m=serie.mode, no=serie.notion;
+  $("encore").onclick=function(){ demarrer(m,no); };
+  $("retour-acc").onclick=accueil;
+}
+
+accueil();
+</script>
+</body>
+</html>
